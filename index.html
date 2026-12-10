@@ -1,0 +1,2595 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный тренажёр по орфографии: 25 билетов, разбор правил и шпаргалки для устного экзамена.">
+  <meta name="theme-color" content="#f4f0e8" id="themeColor">
+  <title>Орфография · 25 билетов к устному экзамену</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('orthography-trainer-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --bg-soft: #ede7dc;
+      --card: #fffdf8;
+      --surface: #fbf8f1;
+      --surface-2: #f3eee4;
+      --surface-hover: #fffaf1;
+      --ink: #25221c;
+      --ink-strong: #171510;
+      --muted: #71695d;
+      --muted-strong: #514b42;
+      --faint: #968c7e;
+      --line: #e4dccd;
+      --line-strong: #cbbfa9;
+      --accent: #3856cf;
+      --accent-ink: #2c46b0;
+      --accent-solid: #3152cf;
+      --accent-solid-hover: #2944b4;
+      --accent-soft: #edf0ff;
+      --accent-soft-strong: #dfe5ff;
+      --on-accent: #ffffff;
+      --ok: #157347;
+      --ok-soft: #e7f5ec;
+      --ok-line: #9bd0b0;
+      --bad: #b13a2e;
+      --bad-soft: #fbecea;
+      --bad-line: #e5b3ac;
+      --glow-blue: rgba(76, 101, 218, .14);
+      --glow-warm: rgba(186, 144, 78, .13);
+      --shadow-card: 0 1px 0 rgba(42, 34, 20, .03), 0 18px 48px -30px rgba(42, 34, 20, .28);
+      --shadow-soft: 0 10px 30px -24px rgba(42, 34, 20, .25);
+      --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 22px;
+      --toolbar-offset: 130px;
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #11141a;
+      --bg-soft: #171b22;
+      --card: #191e27;
+      --surface: #1c222c;
+      --surface-2: #202731;
+      --surface-hover: #222a35;
+      --ink: #f2efe8;
+      --ink-strong: #ffffff;
+      --muted: #a6adba;
+      --muted-strong: #d0d5de;
+      --faint: #757d8b;
+      --line: #2a323d;
+      --line-strong: #414c5b;
+      --accent: #91a6ff;
+      --accent-ink: #b4c2ff;
+      --accent-solid: #6d88ff;
+      --accent-solid-hover: #8199ff;
+      --accent-soft: rgba(118, 143, 255, .13);
+      --accent-soft-strong: rgba(118, 143, 255, .21);
+      --on-accent: #0e1320;
+      --ok: #69d59e;
+      --ok-soft: rgba(70, 181, 120, .12);
+      --ok-line: rgba(105, 213, 158, .42);
+      --bad: #ff9389;
+      --bad-soft: rgba(221, 99, 88, .13);
+      --bad-line: rgba(255, 147, 137, .38);
+      --glow-blue: rgba(95, 120, 255, .10);
+      --glow-warm: rgba(186, 133, 74, .08);
+      --shadow-card: 0 1px 0 rgba(0, 0, 0, .18), 0 22px 55px -32px rgba(0, 0, 0, .8);
+      --shadow-soft: 0 12px 30px -24px rgba(0, 0, 0, .8);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      padding-bottom: 92px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 58% 42% at 94% -4%, var(--glow-blue), transparent 68%),
+        radial-gradient(ellipse 48% 38% at -4% 26%, var(--glow-warm), transparent 70%),
+        var(--bg);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    [hidden] { display: none !important; }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    a { color: var(--accent-ink); }
+    ::selection { color: var(--ink-strong); background: var(--accent-soft-strong); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: min(1160px, 100%);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 32px);
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 80;
+      transform: translateY(-150%);
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--on-accent);
+      background: var(--accent-solid);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--accent-ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .11em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin: 0 2px;
+      border-radius: 50%;
+      background: var(--faint);
+      vertical-align: middle;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .site-header__inner {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 12px;
+    }
+
+    .brand__mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--ink);
+      border-radius: 13px;
+      color: var(--bg);
+      background: var(--ink);
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 15%, transparent);
+    }
+
+    .brand__name {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 19px;
+      line-height: 1.1;
+      letter-spacing: -.01em;
+    }
+
+    .brand__sub {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: .055em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+
+    .offline-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .offline-note::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-soft);
+    }
+
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted-strong);
+      background: var(--card);
+      cursor: pointer;
+      transition: color .18s, border-color .18s, background .18s, transform .18s;
+    }
+    .icon-btn:hover { color: var(--ink); border-color: var(--line-strong); transform: translateY(-1px); }
+    .icon-btn svg { width: 19px; height: 19px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(290px, .7fr);
+      gap: clamp(30px, 5vw, 70px);
+      align-items: end;
+      padding-block: clamp(46px, 7vw, 82px) clamp(30px, 4vw, 46px);
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin: 0;
+      color: var(--ink-strong);
+      font-family: var(--font-display);
+      font-size: clamp(46px, 6.7vw, 78px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .97;
+    }
+
+    .hero h1 em {
+      display: block;
+      color: var(--accent-ink);
+      font-weight: 400;
+    }
+
+    .hero__lead {
+      max-width: 58ch;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 1.6vw, 18px);
+      line-height: 1.62;
+    }
+
+    .hero__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted-strong);
+      background: color-mix(in srgb, var(--card) 62%, transparent);
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .hero-map {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--card) 76%, transparent);
+      box-shadow: var(--shadow-soft);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-map__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .hero-map__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .hero-map__caption {
+      color: var(--faint);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .map-item {
+      min-height: 52px;
+      padding: 9px 10px;
+      border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+      border-radius: 11px;
+      background: color-mix(in srgb, var(--surface) 70%, transparent);
+    }
+
+    .map-item b {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--accent-ink);
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .map-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .hero-map__total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 13px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hero-map__total strong { color: var(--ink); font-weight: 700; }
+
+    .setup { padding-bottom: 28px; }
+
+    .setup__panel {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px 26px;
+      padding: 19px clamp(17px, 2.6vw, 26px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--card) 78%, transparent);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .setup__intro { flex: 1 1 220px; min-width: 190px; }
+    .setup__intro h2 {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .setup__intro p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .setup__controls { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start; flex: 3 1 480px; }
+    .control { min-width: 0; }
+
+    .control__label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--faint);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .095em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .segmented {
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+
+    .seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 0;
+      border-radius: 9px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color .18s, background .18s, box-shadow .18s;
+    }
+
+    .seg:hover { color: var(--ink); }
+    .seg[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--card);
+      box-shadow: 0 1px 4px rgba(40, 31, 18, .12);
+    }
+    .seg small { color: var(--faint); font-size: 10.5px; font-weight: 500; }
+    .seg[aria-pressed="true"] small { color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 750;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .18s, border-color .18s, color .18s, transform .18s, box-shadow .18s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn--primary {
+      color: var(--on-accent);
+      background: var(--accent-solid);
+      box-shadow: 0 8px 20px -12px color-mix(in srgb, var(--accent-solid) 85%, transparent);
+    }
+    .btn--primary:hover:not(:disabled) { background: var(--accent-solid-hover); }
+
+    .btn--ghost {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: transparent;
+    }
+    .btn--ghost:hover:not(:disabled) { background: var(--surface); }
+
+    .btn--quiet {
+      color: var(--muted-strong);
+      border-color: var(--line);
+      background: var(--surface);
+    }
+    .btn--quiet:hover:not(:disabled) { color: var(--ink); border-color: var(--line-strong); background: var(--surface-hover); }
+
+    .btn--large { min-height: 48px; padding-inline: 22px; font-size: 14.5px; }
+    .btn--icon { width: 40px; min-width: 40px; padding-inline: 0; font-size: 17px; }
+    .btn--danger { color: #fff; background: var(--bad); border-color: var(--bad); }
+
+    .setup__aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .setup__hint { max-width: 250px; color: var(--faint); font-size: 10.8px; line-height: 1.4; text-align: right; }
+
+    .quiz-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-top: 1px solid transparent;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .quiz-toolbar__inner { padding-block: 12px 9px; }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .progress-info { flex: 1 1 auto; min-width: 0; }
+
+    .progress-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      min-height: 20px;
+    }
+
+    .progress-current { color: var(--ink); font-size: 13.5px; font-weight: 750; }
+    .progress-count { color: var(--muted); font-size: 12.5px; }
+
+    .progress-bar {
+      height: 4px;
+      max-width: 680px;
+      margin-top: 8px;
+      border-radius: 99px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .progress-bar__fill {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent-solid), color-mix(in srgb, var(--accent-solid) 55%, var(--ok)));
+      transition: width .35s ease;
+    }
+
+    .live-score {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 24px;
+      padding-top: 1px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--card) 58%, transparent);
+      font-size: 11px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .score-pill strong { color: var(--ink); font-weight: 800; }
+    .score-pill--ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+    .score-pill--ok strong { color: var(--ok); }
+    .score-pill--bad { color: var(--bad); border-color: var(--bad-line); background: var(--bad-soft); }
+    .score-pill--bad strong { color: var(--bad); }
+
+    .ticket-nav {
+      display: flex;
+      gap: 4px;
+      margin-top: 9px;
+      padding-bottom: 4px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+      overscroll-behavior-inline: contain;
+    }
+    .ticket-nav::-webkit-scrollbar { height: 4px; }
+    .ticket-nav::-webkit-scrollbar-track { background: transparent; }
+    .ticket-nav::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--line-strong); }
+
+    .ticket-btn {
+      flex: 0 0 auto;
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 27px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      cursor: pointer;
+      transition: color .16s, background .16s, border-color .16s, transform .16s;
+    }
+    .ticket-btn:hover { color: var(--ink); border-color: var(--line-strong); background: var(--surface-hover); transform: translateY(-1px); }
+    .ticket-btn.is-active { border-color: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent); }
+    .ticket-btn.is-picked { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
+    .ticket-btn.is-correct { border-color: var(--ok-line); color: var(--ok); background: var(--ok-soft); }
+    .ticket-btn.is-wrong { border-color: var(--bad-line); color: var(--bad); background: var(--bad-soft); }
+    .ticket-btn.is-active::after {
+      content: "";
+      position: absolute;
+      right: 4px;
+      bottom: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .ticket-btn.is-correct::after { background: var(--ok); }
+    .ticket-btn.is-wrong::after { background: var(--bad); }
+
+    .quiz-area { padding-block: 26px 44px; }
+
+    .quiz-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-heading h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(25px, 3vw, 34px);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.1;
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px 7px 12px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.3;
+    }
+    .scope-pill__btn {
+      padding: 4px 8px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--accent-ink);
+      background: var(--card);
+      font-size: 11.5px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .scope-pill__btn:hover { background: var(--surface-hover); }
+
+    .quiz-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .card {
+      position: relative;
+      padding: clamp(20px, 3vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: calc(var(--toolbar-offset) + 14px);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:focus { outline: none; }
+    .card.is-picked { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); }
+    .card.is-correct { border-color: var(--ok-line); }
+    .card.is-wrong { border-color: var(--bad-line); }
+
+    .card__header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card__num {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      transition: color .18s, background .18s, border-color .18s;
+    }
+    .card.is-correct .card__num { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+    .card.is-wrong .card__num { color: var(--bad); border-color: var(--bad-line); background: var(--bad-soft); }
+    .card.is-picked .card__num { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+
+    .card__heading { flex: 1 1 auto; min-width: 0; }
+
+    .card__meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px 8px;
+      margin-bottom: 4px;
+      color: var(--faint);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .085em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .card__section {
+      padding: 2px 7px;
+      border-radius: 999px;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      letter-spacing: .035em;
+    }
+
+    .card h3 {
+      margin: 0;
+      color: var(--ink-strong);
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 400;
+      letter-spacing: -.018em;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .card__status {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      padding: 4px 9px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .card__status.status--ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+    .card__status.status--bad { color: var(--bad); border-color: var(--bad-line); background: var(--bad-soft); }
+    .card__status.status--picked { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+
+    .card__prompt {
+      margin: 0 0 15px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .options { display: grid; gap: 9px; }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+    }
+    .option:hover:not(:disabled) {
+      border-color: var(--line-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -18px rgba(30, 24, 14, .5);
+    }
+    .option:active:not(:disabled) { transform: translateY(0); }
+    .option:disabled { opacity: 1; cursor: default; transform: none; box-shadow: none; }
+
+    .option__letter {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      margin-top: 1px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      transition: color .18s, background .18s, border-color .18s;
+    }
+
+    .option__content { flex: 1 1 auto; min-width: 0; }
+    .option__text { display: block; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
+    .option__text strong { color: var(--ink-strong); font-weight: 750; }
+    .option__text em { color: var(--muted-strong); font-style: italic; }
+    .option__text .examples {
+      display: block;
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .option__text .examples strong { color: var(--ink); }
+    .option__text .examples em { color: var(--accent-ink); }
+
+    .option__state {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .option__state:empty { display: none; }
+
+    .option.is-selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+    .option.is-selected .option__letter { color: var(--on-accent); border-color: var(--accent-solid); background: var(--accent-solid); }
+    .option.is-selected .option__state { color: var(--accent-ink); }
+
+    .option.is-correct { border-color: var(--ok-line); background: var(--ok-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent); }
+    .option.is-correct .option__letter { color: #fff; border-color: var(--ok); background: var(--ok); }
+    .option.is-correct .option__state { color: var(--ok); }
+
+    .option.is-wrong { border-color: var(--bad-line); background: var(--bad-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 30%, transparent); }
+    .option.is-wrong .option__letter { color: #fff; border-color: var(--bad); background: var(--bad); }
+    .option.is-wrong .option__state { color: var(--bad); }
+
+    .cheatsheet {
+      margin-top: 14px;
+      padding: 15px 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface-2);
+      animation: reveal .3s ease both;
+    }
+    .card.is-correct .cheatsheet { border-color: var(--ok-line); }
+    .card.is-wrong .cheatsheet { border-color: var(--bad-line); }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cheatsheet__head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cheatsheet__badge {
+      display: grid;
+      place-items: center;
+      width: 23px;
+      height: 23px;
+      border-radius: 7px;
+      color: var(--accent-ink);
+      background: var(--accent-soft-strong);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cheatsheet h4 {
+      margin: 0;
+      color: var(--muted-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .cheatsheet__tag {
+      margin-left: auto;
+      color: var(--faint);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+
+    .cheatsheet__body {
+      color: var(--muted-strong);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .cheatsheet__body p { margin: .42em 0; }
+    .cheatsheet__body p:first-child { margin-top: 0; }
+    .cheatsheet__body p:last-child { margin-bottom: 0; }
+    .cheatsheet__body ul { display: grid; gap: .25em; margin: .52em 0; padding-left: 1.25em; }
+    .cheatsheet__body li { padding-left: .1em; }
+    .cheatsheet__body li::marker { color: var(--accent); }
+    .cheatsheet__body strong { color: var(--ink); font-weight: 750; }
+    .cheatsheet__body em { color: var(--accent-ink); font-style: italic; }
+    .cheatsheet__body .trap {
+      margin-top: .65em;
+      padding: .5em 0 .5em .75em;
+      border-left: 2px solid var(--accent);
+      color: var(--muted-strong);
+    }
+    .cheatsheet__body .trap strong { color: var(--accent-ink); }
+
+    .finish {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+      padding: 22px clamp(20px, 3vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      box-shadow: var(--shadow-soft);
+    }
+    .finish h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .finish p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .finish .btn { flex: 0 0 auto; }
+
+    .result {
+      margin-top: 22px;
+      padding: clamp(22px, 4vw, 34px);
+      border: 1px solid var(--accent);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse 80% 120% at 100% 0%, color-mix(in srgb, var(--accent-soft) 90%, transparent), transparent 65%),
+        var(--card);
+      box-shadow: var(--shadow-card);
+      scroll-margin-top: calc(var(--toolbar-offset) + 16px);
+      animation: reveal .34s ease both;
+    }
+
+    .result__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .result__top > div:first-child { flex: 1 1 400px; min-width: 0; }
+    .result h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+    }
+    .result h2:focus { outline: none; }
+
+    .result__summary {
+      max-width: 62ch;
+      margin: 0;
+      color: var(--muted-strong);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .result__formula {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .result__formula strong { color: var(--ink); font-weight: 800; }
+    .result__sep { margin: 0 8px; color: var(--faint); }
+
+    .result__score {
+      display: flex;
+      align-items: flex-end;
+      gap: 9px;
+      flex: 0 0 auto;
+      padding-top: 3px;
+    }
+    .result__percent {
+      color: var(--accent-ink);
+      font-family: var(--font-display);
+      font-size: clamp(56px, 9vw, 78px);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.055em;
+      line-height: .82;
+    }
+    .result__percent small { font-size: .38em; letter-spacing: -.02em; }
+    .result__score-caption {
+      max-width: 82px;
+      padding-bottom: 3px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .055em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .result__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+    .stat {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .stat b { color: var(--ink); font-size: 14px; font-weight: 800; }
+    .stat--ok { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+    .stat--ok b { color: var(--ok); }
+    .stat--bad { color: var(--bad); border-color: var(--bad-line); background: var(--bad-soft); }
+    .stat--bad b { color: var(--bad); }
+
+    .result__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .result__hint { margin: 14px 0 0; color: var(--faint); font-size: 11.5px; line-height: 1.45; }
+
+    .site-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-block: 24px 28px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 11.5px;
+    }
+    .site-footer p { margin: 0; }
+    .site-footer .footer-rules { letter-spacing: .025em; }
+
+    .actionbar {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      padding-block: 9px;
+      border-top: 1px solid var(--line);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      box-shadow: 0 -14px 34px -28px rgba(20, 16, 10, .6);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .actionbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .actionbar__status { min-width: 0; }
+    .actionbar__main {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .actionbar__sub {
+      display: block;
+      margin-top: 1px;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .actionbar__actions { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+
+    .bar-mode {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .bar-mode::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 86px;
+      z-index: 60;
+      max-width: min(420px, calc(100vw - 28px));
+      padding: 9px 15px;
+      border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+      border-radius: 999px;
+      color: var(--bg);
+      background: var(--ink);
+      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, .45);
+      font-size: 12.5px;
+      line-height: 1.35;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    .dialog {
+      width: min(440px, calc(100vw - 30px));
+      max-width: none;
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: transparent;
+    }
+    .dialog::backdrop {
+      background: rgba(8, 10, 15, .48);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .dialog__card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45);
+    }
+    .dialog__card h2 {
+      margin: 4px 0 9px;
+      font-family: var(--font-display);
+      font-size: 29px;
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.1;
+    }
+    .dialog__card p { margin: 0 0 20px; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+    .dialog__actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 28px; }
+      .hero-map { width: min(560px, 100%); }
+      .setup__aside { align-items: flex-start; margin-left: 0; width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+      .setup__hint { text-align: left; max-width: 330px; }
+    }
+
+    @media (max-width: 700px) {
+      body { font-size: 16px; padding-bottom: 86px; }
+      .site-header__inner { min-height: 64px; }
+      .brand__mark { width: 38px; height: 38px; border-radius: 11px; font-size: 17px; }
+      .brand__name { font-size: 17px; }
+      .brand__sub { font-size: 10px; }
+      .offline-note { display: none; }
+      .hero { padding-block: 34px 28px; }
+      .hero h1 { font-size: clamp(40px, 12vw, 60px); }
+      .hero__lead { margin-top: 18px; font-size: 16px; }
+      .hero__meta { margin-top: 19px; }
+      .hero-map { padding: 17px; border-radius: 18px; }
+      .setup__panel { padding: 15px; border-radius: 17px; gap: 16px; }
+      .setup__controls { gap: 13px 17px; flex-basis: 100%; }
+      .setup__intro { flex-basis: 100%; }
+      .setup__intro h2 { font-size: 19px; }
+      .seg { padding: 7px 9px; font-size: 12.5px; }
+      .seg small { display: none; }
+      .btn { min-height: 38px; padding: 8px 12px; font-size: 13px; }
+      .btn--large { min-height: 44px; padding-inline: 16px; }
+      .quiz-toolbar__inner { padding-block: 8px 6px; }
+      .progress-row { gap: 9px; }
+      .progress-current { font-size: 12.5px; }
+      .progress-count { font-size: 11.5px; }
+      .live-score { gap: 4px; }
+      .score-pill { padding: 2px 6px; font-size: 10px; }
+      .ticket-nav { margin-top: 7px; gap: 3px; }
+      .ticket-btn { width: 28px; height: 25px; border-radius: 7px; font-size: 10.5px; }
+      .quiz-area { padding-block: 20px 34px; }
+      .quiz-heading h2 { font-size: 25px; }
+      .quiz-list { gap: 12px; }
+      .card { padding: 17px 14px 16px; border-radius: 18px; }
+      .card__header { gap: 10px; margin-bottom: 10px; }
+      .card__num { width: 35px; height: 35px; border-radius: 10px; font-size: 16px; }
+      .card__meta { font-size: 9.5px; gap: 4px 6px; }
+      .card h3 { font-size: 20px; line-height: 1.22; }
+      .card__status { font-size: 10.5px; padding: 3px 7px; margin-top: 1px; }
+      .card__prompt { font-size: 12.5px; margin-bottom: 11px; }
+      .options { gap: 7px; }
+      .option { gap: 10px; padding: 11px; border-radius: 12px; }
+      .option__letter { width: 26px; height: 26px; border-radius: 7px; font-size: 11px; }
+      .option__text { font-size: 15.5px; line-height: 1.55; }
+      .option__text .examples { font-size: 14px; }
+      .cheatsheet { margin-top: 11px; padding: 13px; border-radius: 13px; }
+      .cheatsheet__body { font-size: 14px; }
+      .finish { padding: 17px; border-radius: 18px; gap: 13px; }
+      .finish h2 { font-size: 23px; }
+      .finish .btn { width: 100%; }
+      .result { padding: 20px 17px; border-radius: 19px; }
+      .result__top { gap: 12px; }
+      .result__top > div:first-child { flex-basis: 100%; }
+      .result__score { padding-top: 0; }
+      .result__percent { font-size: 58px; }
+      .result__actions .btn { flex: 1 1 auto; }
+      .site-footer { padding-block: 18px 20px; font-size: 10.5px; }
+      .actionbar { padding-block: 8px; }
+      .actionbar__main { font-size: 12px; }
+      .actionbar__sub { font-size: 10.5px; }
+      .actionbar__actions .btn { font-size: 12.5px; min-height: 37px; }
+      .actionbar__actions .btn--icon { width: 37px; min-width: 37px; }
+      .toast { bottom: 76px; }
+      .dialog__card { padding: 20px; border-radius: 18px; }
+    }
+
+    @media (max-width: 440px) {
+      .wrap { padding-inline: 12px; }
+      .header-actions { gap: 7px; }
+      .brand__sub { display: none; }
+      .hero-map__caption { display: none; }
+      .map-grid { gap: 6px; }
+      .map-item { min-height: 48px; padding: 8px; }
+      .map-item b { font-size: 16px; }
+      .map-item span { font-size: 10.5px; }
+      .setup__aside { align-items: flex-start; flex-direction: column; }
+      .setup__aside .btn { width: 100%; }
+      .progress-current, .progress-count { white-space: nowrap; }
+      .live-score { display: none; }
+      .card__status { max-width: 74px; white-space: normal; text-align: center; line-height: 1.15; }
+      .option__text { font-size: 15px; }
+      .actionbar__sub { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#quiz">Перейти к билетам</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="Орфография — наверх">
+        <span class="brand__mark" aria-hidden="true">25</span>
+        <span>
+          <span class="brand__name">Орфография</span>
+          <span class="brand__sub">устный экзамен · тренажёр</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="offline-note">офлайн-тренажёр</span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Включить тёмную тему" title="Сменить тему">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.4A8.5 8.5 0 0 1 9.6 3.6 8.5 8.5 0 1 0 20.4 14.4Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">Русский язык · подготовка к устному экзамену</p>
+        <h1 id="pageTitle">25 билетов <em>по орфографии</em></h1>
+        <p class="hero__lead">Выберите точную формулировку правила, проверьте себя и разберите шпаргалку для устного ответа. Каждый билет — одно узкое правило: от приставок до наречий.</p>
+        <div class="hero__meta" aria-label="Возможности тренажёра">
+          <span class="chip">по порядку или вразброс</span>
+          <span class="chip">проверка сразу или в конце</span>
+          <span class="chip">шпаргалка к каждому билету</span>
+        </div>
+      </div>
+      <aside class="hero-map" aria-labelledby="mapTitle">
+        <div class="hero-map__head">
+          <h2 class="hero-map__title" id="mapTitle">Программа</h2>
+          <span class="hero-map__caption">8 блоков · 25 правил</span>
+        </div>
+        <div class="map-grid">
+          <div class="map-item"><b>02</b><span>Приставки</span></div>
+          <div class="map-item"><b>07</b><span>Суффиксы существительных</span></div>
+          <div class="map-item"><b>02</b><span>Прилагательные</span></div>
+          <div class="map-item"><b>01</b><span>Числительные</span></div>
+          <div class="map-item"><b>03</b><span>Местоимения</span></div>
+          <div class="map-item"><b>03</b><span>Глаголы</span></div>
+          <div class="map-item"><b>03</b><span>Причастия</span></div>
+          <div class="map-item"><b>04</b><span>Наречия</span></div>
+        </div>
+        <div class="hero-map__total"><span>§§ 27–54</span><strong>25 билетов</strong></div>
+      </aside>
+    </section>
+
+    <section class="wrap setup" id="settings" aria-labelledby="settingsTitle">
+      <div class="setup__panel">
+        <div class="setup__intro">
+          <h2 id="settingsTitle">Настройки прохода</h2>
+          <p>Можно менять в любой момент.</p>
+        </div>
+        <div class="setup__controls">
+          <div class="control">
+            <span class="control__label" id="orderLabel">Порядок вопросов</span>
+            <div class="segmented" role="group" aria-labelledby="orderLabel">
+              <button class="seg" type="button" data-order="seq" aria-pressed="true">По порядку <small>1 → 25</small></button>
+              <button class="seg" type="button" data-order="random" aria-pressed="false">Вразброс <small>рандом</small></button>
+            </div>
+          </div>
+          <div class="control">
+            <span class="control__label" id="checkLabel">Режим проверки</span>
+            <div class="segmented" role="group" aria-labelledby="checkLabel">
+              <button class="seg" type="button" data-check="instant" aria-pressed="true">Ответ сразу <small>с разбором</small></button>
+              <button class="seg" type="button" data-check="end" aria-pressed="false">В самом конце <small>все 25</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="setup__aside">
+          <button class="btn btn--quiet" id="restartBtn" type="button"><span aria-hidden="true">↻</span> Начать заново</button>
+          <span class="setup__hint">Смена режима проверки сбросит ответы текущего прохода.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="quiz-toolbar" id="quizToolbar">
+      <div class="wrap quiz-toolbar__inner">
+        <div class="progress-row">
+          <div class="progress-info">
+            <div class="progress-line">
+              <span class="progress-current" id="currentLabel">Билет 1</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="progress-count" id="answeredLabel">Отвечено 0 из 25</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-label="Прогресс прохождения" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="progressBar">
+              <span class="progress-bar__fill" id="progressFill"></span>
+            </div>
+          </div>
+          <div class="live-score" id="liveScore" aria-live="polite"></div>
+        </div>
+        <nav class="ticket-nav" id="ticketNav" aria-label="Быстрый переход к билету"></nav>
+      </div>
+    </div>
+
+    <section class="wrap quiz-area">
+      <div class="quiz-heading">
+        <h2 id="quizTitle">Билеты</h2>
+        <div class="scope-pill" id="scopePill" hidden>
+          <span id="scopeText">Повтор ошибок</span>
+          <button class="scope-pill__btn" id="showAllBtn" type="button">Все 25</button>
+        </div>
+      </div>
+      <div class="quiz-list" id="quiz"></div>
+
+      <section class="finish" id="finishPanel" hidden aria-labelledby="finishTitle">
+        <div>
+          <p class="eyebrow">Проверка</p>
+          <h2 id="finishTitle">Готовы увидеть результат?</h2>
+          <p id="finishHint">Выберите хотя бы один вариант — и можно проверять.</p>
+        </div>
+        <button class="btn btn--primary btn--large" id="finishBtn" type="button">Узнать результат</button>
+      </section>
+
+      <section class="result" id="result" hidden aria-live="polite"></section>
+    </section>
+
+    <footer class="wrap site-footer">
+      <p>Тренажёр для подготовки к устному экзамену · 25 билетов</p>
+      <p class="footer-rules">§§ 27, 34, 39, 43, 46, 48, 50, 51, 54 · работает офлайн</p>
+    </footer>
+  </main>
+
+  <div class="actionbar" id="actionbar">
+    <div class="wrap actionbar__inner">
+      <div class="actionbar__status">
+        <span class="actionbar__main" id="barStatus">Проверка сразу</span>
+        <span class="actionbar__sub" id="barSub">Выберите вариант в любом билете</span>
+      </div>
+      <div class="actionbar__actions" id="barActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+
+  <dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog" class="dialog__card">
+      <p class="eyebrow">Подтверждение</p>
+      <h2 id="confirmTitle">Начать заново?</h2>
+      <p id="confirmText">Ответы текущего прохода будут сброшены.</p>
+      <div class="dialog__actions">
+        <button class="btn btn--ghost" type="submit" value="cancel">Отмена</button>
+        <button class="btn btn--danger" type="submit" value="confirm" id="confirmOk">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const QUIZ = [
+        {
+          id: 1,
+          section: '§ 27',
+          title: 'Приставка ПРЕ-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'ПРЕ- означает «очень», высшую степень качества (<strong>прекрасный, премудрый, преувеличить</strong>) или сходна с приставкой <strong>пере-</strong> (<strong>преодолевать, преступать, преграждать</strong>).<span class="examples">Различайте: <em>преклонение, презрение, преходящий, претворить, преемник</em>.</span>', correct: true },
+            { html: 'ПРЕ- обозначает только высшую степень качества (<strong>прекрасный, премудрый</strong>); значение, близкое к <strong>пере-</strong>, передаётся приставкой <strong>пере-</strong> — <strong>переодолевать, переступать, переграждать</strong>.' },
+            { html: 'ПРЕ- пишется при значении близости и присоединения (<strong>прешкольный, престроить, препаять</strong>), а ПРИ- — при значении «очень» (<strong>прикрасный, приувеличить, примудрый</strong>).' },
+            { html: 'Выбор ПРЕ-/ПРИ- зависит от следующего согласного: ПРЕ- пишется перед глухими, ПРИ- — перед звонкими (<strong>прекрасный, прибрежный, преодолевать, приближать</strong>).' }
+          ],
+          explanation: '<p><strong>Два значения ПРЕ-.</strong> «Очень», высокая степень: <strong>прекрасный, премудрый, преувеличить, презабавный</strong>. Значение, близкое к <strong>пере-</strong>: <strong>преодолевать, преступать, преграждать, преобразовать</strong>.</p><ul><li><strong>преклонение</strong> — глубокое уважение; <strong>приклонение</strong> — наклонение (устаревающее).</li><li><strong>презрение</strong> — пренебрежение; <strong>призрение</strong> — попечение, приют.</li><li><strong>преходящий</strong> — временный; <strong>приходящий</strong> — тот, кто приходит.</li><li><strong>претворить</strong> — воплотить, осуществить; <strong>притворить</strong> — неплотно закрыть; <strong>притвориться</strong> — сделать вид.</li><li><strong>преемник</strong> — продолжатель; <strong>приемник</strong> — устройство или тот, кто принимает.</li></ul><p class="trap"><strong>На устном ответе.</strong> Назовите два значения ПРЕ- и приведите по два примера, затем проговорите различающиеся пары.</p>'
+        },
+        {
+          id: 2,
+          section: '§ 27',
+          title: 'Приставка ПРИ-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'ПРИ- обозначает близость (<strong>приморский, приусадебный</strong>), приближение и присоединение (<strong>пригнать, пристроить, припаять</strong>), неполноту действия (<strong>прикрыть, приостановить</strong>), доведение до конца (<strong>приручить, придумать</strong>) и действие в чьих-то интересах (<strong>припрятать, приберечь</strong>).<span class="examples">Различайте: <em>приклонение, призрение, приходящий, притворить, приемник</em>.</span>', correct: true },
+            { html: 'ПРИ- обозначает только приближение и присоединение (<strong>пригнать, пристроить</strong>); в значениях близости, неполноты и доведения до конца пишется ПРЕ- (<strong>преморский, прекрыть, преручить</strong>).' },
+            { html: 'ПРИ- имеет значение «очень» и сходна с <strong>пере-</strong> (<strong>прикрасный, приодолеть</strong>), а значения приближения, неполноты и завершения — у ПРЕ- (<strong>преморский, прекрыть, преручить</strong>).' },
+            { html: 'ПРИ- пишется только перед гласными (<strong>приморский, приусадебный</strong>); перед согласными в тех же значениях пишется ПРЕ- (<strong>преморский, престроить</strong>).' }
+          ],
+          explanation: '<p><strong>Пять значений ПРИ-.</strong> 1) Близость: <strong>приморский, приусадебный, пришкольный</strong>. 2) Приближение и присоединение: <strong>пригнать, пристроить, припаять</strong>. 3) Неполнота действия: <strong>прикрыть, приостановить, присесть</strong>. 4) Доведение до конца: <strong>приручить, придумать, приучить</strong>. 5) Действие в чьих-то интересах: <strong>припрятать, приберечь</strong>.</p><ul><li><strong>приклонение</strong> — наклонение; <strong>преклонение</strong> — уважение.</li><li><strong>призрение</strong> — попечение; <strong>презрение</strong> — пренебрежение.</li><li><strong>приходящий</strong> — тот, кто приходит; <strong>преходящий</strong> — временный.</li><li><strong>притворить</strong> — неплотно закрыть; <strong>претворить</strong> — воплотить.</li><li><strong>приемник</strong> — устройство; <strong>преемник</strong> — продолжатель.</li></ul><p class="trap"><strong>Ловушка:</strong> ПРИ- не имеет значения «очень» или «пере-» — это признак ПРЕ-.</p>'
+        },
+        {
+          id: 3,
+          section: '§ 34',
+          title: 'Суффиксы -ек- / -ик-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Если при склонении гласная суффикса выпадает, пишется <strong>-ек-</strong>: <strong>звоночек — звоночка, замочек — замочка</strong>. Если гласная сохраняется — <strong>-ик-</strong>: <strong>мячик — мячика, ключик — ключика</strong>.', correct: true },
+            { html: 'Если гласная выпадает, пишется <strong>-ик-</strong> (<strong>замочик — замочка</strong>); если сохраняется — <strong>-ек-</strong> (<strong>мячек — мячека</strong>).' },
+            { html: '<strong>-ик-</strong> пишется в существительных мужского рода (<strong>мячик, ключик</strong>), а <strong>-ек-</strong> — в существительных среднего рода (<strong>звоночек, замочек</strong>).' },
+            { html: 'Написание зависит от ударения: под ударением — <strong>-ик-</strong> (<strong>клю́чик, мя́чик</strong>), без ударения — <strong>-ек-</strong> (<strong>звоно́чек, замо́чек</strong>).' }
+          ],
+          explanation: '<p><strong>Проверка:</strong> поставьте слово в родительный падеж (нет кого? чего?).</p><ul><li>Гласная выпала — <strong>-ек-</strong>: <strong>звоночек — звоночка, замочек — замочка, сыночек — сыночка</strong>.</li><li>Гласная осталась — <strong>-ик-</strong>: <strong>мячик — мячика, ключик — ключика, столик — столика</strong>.</li></ul><p class="trap"><strong>Ловушка:</strong> написание не зависит от ударения и не определяется только родом; решает проверка склонением.</p>'
+        },
+        {
+          id: 4,
+          section: '§ 34',
+          title: 'Суффиксы -енк- / -инк-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>-инк-</strong> пишется в словах от существительных на <strong>-ин(а)</strong>: <strong>завалинка</strong> (от <em>завалина</em>), <strong>горошинка</strong> (от <em>горошина</em>). <strong>-енк-</strong> — от основы на <strong>-н</strong> с суффиксом <strong>-к-</strong>: <strong>песенка</strong> (от <em>песня</em>), <strong>вишенка</strong> (от <em>вишня</em>), <strong>башенка</strong> (от <em>башня</em>).', correct: true },
+            { html: '<strong>-енк-</strong> пишется в словах от основ на <strong>-ин(а)</strong> (<strong>заваленка, горошенка</strong>), а <strong>-инк-</strong> — от основы на <strong>-н</strong> (<strong>песинка, башинка</strong>).' },
+            { html: 'В существительных женского рода всегда пишется <strong>-енк-</strong> (<strong>горошенка, заваленка, вишенка</strong>); <strong>-инк-</strong> — только в словах среднего рода.' },
+            { html: 'Написание зависит от ударения: под ударением пишется <strong>-инк-</strong> (<strong>горошинка, вишенка</strong>), без ударения — <strong>-енк-</strong> (<strong>песенка, завалинка</strong>).' }
+          ],
+          explanation: '<p><strong>Смотрите на производящую основу.</strong></p><ul><li>От существительных на <strong>-ин(а)</strong> — <strong>-инк-</strong>: <strong>завалинка</strong> (завалина), <strong>горошинка</strong> (горошина), <strong>соломинка</strong> (соломина).</li><li>От основы на <strong>-н</strong> с суффиксом <strong>-к-</strong> — <strong>-енк-</strong>: <strong>песенка</strong> (песня), <strong>вишенка</strong> (вишня), <strong>башенка</strong> (башня), <strong>пашенка</strong> (пашня).</li></ul><p class="trap"><strong>Важно:</strong> <em>вишенка</em> — от <em>вишня</em>, поэтому пишется с <strong>-енк-</strong>; распространённая ошибка — отнести её к словам на <em>-ина</em>. Написание не зависит от ударения.</p>'
+        },
+        {
+          id: 5,
+          section: '§ 34',
+          title: 'Суффиксы -ец- / -иц-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'В существительных мужского рода — <strong>-ец-</strong> (<strong>братец, морозец</strong>), женского рода — <strong>-иц-</strong> (<strong>сестрица, лужица</strong>). В среднем роде перед ударением — <strong>-е-</strong> (<strong>письмецо, ружьецо</strong>), после ударения — <strong>-и-</strong> (<strong>ущельице, платьице</strong>).', correct: true },
+            { html: 'В мужском роде — <strong>-иц-</strong> (<strong>братиц, морозиц</strong>), в женском — <strong>-ец-</strong> (<strong>сестрец, лужец</strong>); в среднем роде всегда <strong>-ец-</strong>.' },
+            { html: 'В среднем роде перед ударением пишется <strong>-и-</strong> (<strong>письмицо, ружьицо</strong>), после ударения — <strong>-е-</strong> (<strong>ущельеце, платьеце</strong>).' },
+            { html: 'Выбор зависит от склонения: в 1-м склонении всегда <strong>-иц-</strong> (<strong>сестрица, лужица</strong>), во 2-м всегда <strong>-ец-</strong> (<strong>братец, морозец</strong>); в среднем роде перед ударением — <strong>-и-</strong>, после ударения — <strong>-е-</strong>.' }
+          ],
+          explanation: '<p><strong>Мужской род — -ец-, женский — -иц-:</strong> <strong>братец, морозец</strong>; <strong>сестрица, лужица, красавица</strong>.</p><p><strong>Средний род:</strong> перед ударением пишется <strong>-е-</strong> — <strong>письмецо, ружьецо</strong>; после ударения — <strong>-и-</strong> — <strong>ущельице, платьице</strong>.</p><p class="trap"><strong>Ловушка:</strong> в среднем роде решает не род, а место ударения. Сравните: <em>письмецо</em> и <em>платьице</em>.</p>'
+        },
+        {
+          id: 6,
+          section: '§ 34',
+          title: 'Суффиксы -ичк- / -ечк-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>-ичк-</strong> пишется только в существительных женского рода, образованных от слов на <strong>-иц-</strong>: <strong>водичка</strong> (от <em>водица</em>), <strong>пуговичка</strong> (от <em>пуговица</em>). В остальных случаях — <strong>-ечк-</strong>: <strong>чашечка</strong> (от <em>чашка</em>), <strong>ситечко, времячко</strong>.', correct: true },
+            { html: '<strong>-ечк-</strong> пишется в словах от основ на <strong>-иц-</strong> (<strong>водица — водиечка, пуговица — пуговиечка</strong>), а <strong>-ичк-</strong> — в остальных случаях (<strong>чашка — чашичка, ситечко</strong>).' },
+            { html: 'В существительных женского рода всегда пишется <strong>-ичк-</strong> (<strong>чашичка, водичка</strong>); <strong>-ечк-</strong> — только в среднем роде (<strong>ситечко, времячко</strong>).' },
+            { html: 'Под ударением пишется <strong>-ичк-</strong> (<strong>води́чка, пугови́чка</strong>), без ударения — <strong>-ечк-</strong> (<strong>ча́шечка, си́течко</strong>).' }
+          ],
+          explanation: '<p><strong>Решает происхождение.</strong> <strong>-ичк-</strong> — только у существительных женского рода от слов на <strong>-иц-</strong>: <strong>водичка</strong> (водица), <strong>пуговичка</strong> (пуговица), <strong>умничка</strong> (умница).</p><p>В остальных случаях — <strong>-ечк-</strong>: <strong>чашечка</strong> (чашка), <strong>ситечко</strong>, <strong>времячко</strong>, <strong>семечко</strong>.</p><p class="trap"><strong>Ловушка:</strong> писать «-ичк-» во всех словах женского рода нельзя: <em>чашечка</em> — от <em>чашка</em>, а не от слова на <em>-ица</em>.</p>'
+        },
+        {
+          id: 7,
+          section: '§ 34',
+          title: 'Суффиксы -оньк- / -еньк-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>-оньк-</strong> пишется после твёрдых согласных: <strong>берёзонька, лисонька</strong>. <strong>-еньк-</strong> — после мягких, шипящих и гласных: <strong>тетенька, реченька, доченька</strong>.<span class="examples"><em>Исключения: заинька, паинька, баиньки</em>.</span>', correct: true },
+            { html: '<strong>-оньк-</strong> пишется после мягких согласных (<strong>берёзенька, лисенька</strong>), а <strong>-еньк-</strong> — после твёрдых (<strong>тетонька, дочонька</strong>). Исключения: <strong>заенька, паенька, баеньки</strong>.' },
+            { html: 'После шипящих и гласных всегда пишется <strong>-оньк-</strong> (<strong>речонька, дочонька</strong>), после остальных мягких — <strong>-еньк-</strong> (<strong>тетенька, берёзонька</strong>).' },
+            { html: 'Написание зависит от ударения: под ударением — <strong>-оньк-</strong> (<strong>берёзонька, лисонька</strong>), без ударения — <strong>-еньк-</strong> (<strong>тетенька, доченька</strong>); твёрдость согласного не важна.' }
+          ],
+          explanation: '<p><strong>Смотрите на конечный согласный основы.</strong> После твёрдых — <strong>-оньк-</strong>: <strong>берёзонька, лисонька, головонька</strong>. После мягких, шипящих и гласных — <strong>-еньк-</strong>: <strong>тетенька, реченька, доченька, зоенька</strong>.</p><p><strong>Запомните исключения:</strong> <strong>заинька, паинька, баиньки</strong>.</p><p class="trap"><strong>Ловушка:</strong> после шипящих <em>ч</em> пишется <strong>-еньк-</strong> (<em>реченька, доченька</em>), хотя шипящие могут казаться «твёрдыми».</p>'
+        },
+        {
+          id: 8,
+          section: '§ 34',
+          title: 'Суффиксы -ышк- / -юшк- / -ушк-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'В среднем роде после твёрдых согласных — <strong>-ышк-</strong> (<strong>гнёздышко, солнышко</strong>), после мягких — <strong>-юшк-</strong> (<strong>полюшко</strong>). В мужском и женском роде — <strong>-ушк-/-юшк-</strong> (<strong>батюшка, буренушка</strong>).<span class="examples">Запомните: <em>катышек, клинышек, краешек, пупырышек, хлебушек</em>; допустимы варианты <em>воробушек/воробышек, камушек/камешек</em>.</span>', correct: true },
+            { html: 'В среднем роде после твёрдых согласных пишется <strong>-юшк-</strong> (<strong>солнышко, гнёздышко</strong>), после мягких — <strong>-ышк-</strong> (<strong>полюшко</strong>); в мужском и женском роде — <strong>-ишк-</strong> (<strong>батюшка, буренушка</strong>).' },
+            { html: 'Написание зависит только от рода: в среднем роде всегда <strong>-ышк-</strong> (<strong>солнышко, гнёздышко</strong>), в мужском и женском — всегда <strong>-ушк-</strong> (<strong>батюшка, буренушка</strong>); <strong>-юшк-</strong> не употребляется.' },
+            { html: 'Допустимы только формы <strong>воробушек</strong> и <strong>камушек</strong>; варианты <strong>воробышек</strong> и <strong>камешек</strong> — грубая ошибка, потому что после мягких согласных пишется <strong>-юшк-</strong>.' }
+          ],
+          explanation: '<p><strong>Средний род:</strong> после твёрдых — <strong>-ышк-</strong> (<strong>гнёздышко, солнышко, пятнышко</strong>), после мягких — <strong>-юшк-</strong> (<strong>полюшко</strong>).</p><p><strong>Мужской и женский род:</strong> <strong>-ушк-/-юшк-</strong> (<strong>батюшка, буренушка, волюшка</strong>).</p><p><strong>Запомните:</strong> <strong>катышек, клинышек, краешек, пупырышек, хлебушек</strong>. В парах <strong>воробушек/воробышек</strong> и <strong>камушек/камешек</strong> допустимы оба варианта.</p><p class="trap"><strong>Ловушка:</strong> <em>полюшко</em> разрушает формулу «в среднем роде всегда -ышк-»: после мягкого согласного нужен <strong>-юшк-</strong>.</p>'
+        },
+        {
+          id: 9,
+          section: '§ 34',
+          title: 'Суффиксы -чик- / -щик-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>-чик-</strong> пишется после основ на <strong>д, т, з, с, ж</strong>: <strong>наладчик, переплётчик, перевозчик, переписчик, перебежчик, лётчик, грузчик</strong>. Перед <strong>-чик-</strong> конечные <strong>к, ч, ц</strong> меняются на <strong>т</strong>: <strong>добытчик</strong> (от <em>добыча</em>), <strong>кабатчик</strong> (от <em>кабак</em>). В остальных случаях — <strong>-щик-</strong>: <strong>банщик, мойщик, каменщик</strong>.', correct: true },
+            { html: '<strong>-чик-</strong> пишется после <strong>д, т, з, с, ж, л</strong> (<strong>наладчик, лётчик, стульчик</strong>), а также после гласных (<strong>обычайчик</strong>); в остальных случаях — <strong>-щик-</strong>.' },
+            { html: '<strong>-чик-</strong> пишется после <strong>к, ч, ц</strong> (<strong>кабакчик, добыччик</strong>), а после <strong>д, т, з, с, ж</strong> — <strong>-щик-</strong> (<strong>наладщик, перевозщик</strong>).' },
+            { html: '<strong>-щик-</strong> пишется после <strong>д, т, з, с, ж</strong> (<strong>наладщик, перевозщик</strong>), а <strong>-чик-</strong> — после остальных согласных (<strong>банчик, мойчик, каменчик</strong>).' }
+          ],
+          explanation: '<p><strong>Условие:</strong> <strong>-чик-</strong> после основ на <strong>д, т, з, с, ж</strong>: <strong>наладчик, переплётчик, перевозчик, переписчик, перебежчик, лётчик, грузчик</strong>. В остальных случаях — <strong>-щик-</strong>: <strong>банщик, мойщик, каменщик</strong>.</p><p><strong>Превращение:</strong> перед <strong>-чик-</strong> конечные <strong>к, ч, ц</strong> меняются на <strong>т</strong>: <strong>кабак → кабатчик, добыча → добытчик</strong>.</p><p class="trap"><strong>Ловушка:</strong> не путайте суффикс лица <strong>-чик-</strong> с уменьшительным <strong>-чик-</strong> (<em>стульчик, карманчик</em>): в слове <em>стульчик</em> другое значение и другой разбор.</p>'
+        },
+        {
+          id: 10,
+          section: '§ 39',
+          title: 'Н и НН в отымённых прилагательных',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Одна <strong>Н</strong> в суффиксах <strong>-ан-, -ян-, -ын-, -ин-</strong>: <strong>ледяной, песчаный, серебряный, комариный</strong>. <em>Исключения: стеклянный, оловянный, деревянный</em>; в корне одна Н: <em>свиной, пряный, румяный, юный</em>.<span class="examples">Две <strong>НН</strong> — на стыке основы на <strong>-н/-мя</strong> и суффикса <strong>-н-</strong> (<strong>каменный, пламенный, осенний, временный</strong>) и в суффиксах <strong>-енн-, -онн-</strong> (<strong>торжественный, традиционный, здоровенный</strong>; искл. <em>ветреный</em>, но <em>безветренный</em>). В кратких формах — столько же Н, сколько в полных: <strong>речь торжественна, девушка ветрена</strong>.</span>', correct: true },
+            { html: 'Одна <strong>Н</strong> в суффиксах <strong>-енн-, -онн-</strong> (<strong>торжественый, традиционый</strong>), две <strong>НН</strong> в суффиксах <strong>-ан-, -ян-, -ин-</strong> (<strong>ледянной, комаринный</strong>); исключения: <strong>ветренный</strong>, но <strong>безветреный</strong>.' },
+            { html: 'Две <strong>НН</strong> пишутся на стыке основы на <strong>-н</strong> и суффикса <strong>-н-</strong> (<strong>каменый, осений</strong>), а также в суффиксе <strong>-ин-</strong> (<strong>комаринный</strong>); в суффиксах <strong>-ан-, -ян-</strong> всегда одна Н, кроме <strong>стекляного, оловяного, деревяного</strong>.' },
+            { html: 'В полных прилагательных пишется <strong>НН</strong>, если слово образовано от существительного, а <strong>Н</strong> — если от глагола; в кратких формах всегда одна <strong>Н</strong> (<strong>речь торжествена, девушка ветрена</strong>).' }
+          ],
+          explanation: '<p><strong>Одна Н:</strong> в суффиксах <strong>-ан-, -ян-, -ын-, -ин-</strong> — <strong>ледяной, песчаный, серебряный, комариный</strong>. <strong>Исключения:</strong> <em>стеклянный, оловянный, деревянный</em>. В корне — <em>свиной, пряный, румяный, юный</em>.</p><p><strong>Две НН:</strong> на стыке основы на <strong>-н/-мя</strong> и суффикса <strong>-н-</strong> — <strong>каменный, пламенный, осенний, временный</strong>; в суффиксах <strong>-енн-, -онн-</strong> — <strong>торжественный, традиционный, здоровенный</strong>. <strong>Исключение:</strong> <em>ветреный</em>, но <em>безветренный</em>.</p><p><strong>Краткие формы</strong> сохраняют число Н: <strong>речь торжественна, девушка ветрена</strong>.</p><p class="trap"><strong>Ловушка:</strong> «в кратких всегда одна Н» — неверно; смотрите на полную форму.</p>'
+        },
+        {
+          id: 11,
+          section: '§ 39',
+          title: 'Масляный и масленый',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>Масляный</strong> — от слова <strong>масло</strong>: на масле, для масла (<strong>масляные краски, масляный насос</strong>). <strong>Масленый</strong> — от глагола <strong>маслить</strong>: пропитанный или испачканный маслом, а также переносно «льстивый» (<strong>масленая каша, масленые руки, масленые глаза, масленый голос</strong>).', correct: true },
+            { html: '<strong>Масляный</strong> — от глагола «маслить», пропитанный или испачканный маслом (<strong>масляная каша, масляные руки</strong>); <strong>масленый</strong> — от существительного «масло», предназначенный для масла (<strong>масленые краски, масленый насос</strong>).' },
+            { html: '<strong>Масляный</strong> пишется в значении «сделанный из масла» (<strong>масляный крем</strong>), а <strong>масленый</strong> — во всех остальных случаях, в том числе в устойчивых сочетаниях (<strong>масленые краски</strong>).' },
+            { html: 'Выбор зависит от падежа: в прямом падеже — <strong>масляный</strong> (<strong>масляный насос</strong>), в косвенных — <strong>масленый</strong> (<strong>масленого насоса</strong>); в переносном значении всегда <strong>масляный</strong>.' }
+          ],
+          explanation: '<p><strong>Масляный</strong> — от существительного <strong>масло</strong>: сделанный на масле, работающий на масле, предназначенный для масла — <strong>масляные краски, масляный насос, масляный крем, масляная живопись</strong>.</p><p><strong>Масленый</strong> — от глагола <strong>маслить</strong>: пропитанный или испачканный маслом, а также переносно «льстивый» — <strong>масленая каша, масленые руки, масленые глаза, масленый голос</strong>.</p><p class="trap"><strong>На устном ответе.</strong> Назовите производящее слово: <em>масло</em> → масляный; <em>маслить</em> → масленый.</p>'
+        },
+        {
+          id: 12,
+          section: '§ 43',
+          title: 'Правописание числительных',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Слитно: сложные (<strong>пятнадцать, восемьдесят, семьсот, семисотый</strong>), порядковые на <strong>-тысячный, -миллионный, -миллиардный</strong> (<strong>стодвадцатитысячный, двадцатипятимиллионный</strong>) и слова типа <strong>трёхсполовинный</strong>. Раздельно: составные (<strong>тридцать семь, тысяча девятьсот девяносто восьмой</strong>) и дробные (<strong>пять седьмых, два с четвертью</strong>). Через дефис: порядковые с цифровой первой частью (<strong>120-тысячный, 25-миллионный</strong>).', correct: true },
+            { html: 'Слитно: составные (<strong>тридцатьсемь, тысячадевятьсотдевяносто</strong>) и дробные (<strong>пятьседьмых</strong>); раздельно: сложные (<strong>пятнадцать, восемьдесят</strong>) и порядковые на <strong>-тысячный</strong> (<strong>стодвадцати тысячный</strong>); через дефис: все порядковые (<strong>двадцать-пятый</strong>).' },
+            { html: 'Через дефис пишутся все сложные и составные числительные (<strong>пятнадцать-тысячный, тридцать-семь</strong>); слитно — только дробные (<strong>пятьседьмых</strong>); раздельно — порядковые с цифровой частью (<strong>120 тысячный</strong>).' },
+            { html: 'Слитно пишутся составные количественные (<strong>тридцатьсемь</strong>), раздельно — сложные (<strong>пятнадцать, восемьдесят</strong>); порядковые на <strong>-тысячный</strong> всегда пишутся через дефис (<strong>сто-двадцати-тысячный</strong>), а дробные — всегда слитно (<strong>пятьседьмых</strong>).' }
+          ],
+          explanation: '<p><strong>Слитно:</strong> сложные числительные — <strong>пятнадцать, восемьдесят, семьсот, семисотый</strong>; порядковые на <strong>-тысячный, -миллионный, -миллиардный</strong> — <strong>стодвадцатитысячный, двадцатипятимиллионный</strong>; <strong>трёхсполовинный</strong>.</p><p><strong>Раздельно:</strong> составные — <strong>тридцать семь, тысяча девятьсот девяносто восьмой</strong>; дробные — <strong>пять седьмых, два с четвертью</strong>.</p><p><strong>Через дефис:</strong> порядковые с цифровой первой частью — <strong>120-тысячный, 25-миллионный</strong>.</p><p class="trap"><strong>Ориентир:</strong> сложное — одно слово; составное — несколько слов; цифра + порядковое — дефис.</p>'
+        },
+        {
+          id: 13,
+          section: '§ 46',
+          title: 'Начальная Н у местоимений 3-го лица',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Начальная <strong>Н</strong> пишется у местоимений <strong>он, она, оно, они</strong> в косвенных падежах после всех непроизводных предлогов и ряда производных с родительным падежом: <strong>с ним, по нему, вокруг него, у неё</strong>. Она не пишется после производных предлогов с дательным падежом: <strong>вопреки ему, наперекор им</strong>.', correct: true },
+            { html: 'Начальная <strong>Н</strong> пишется после любого предлога, включая производные: <strong>с ним, вокруг него, вопреки нему, наперекор ним</strong>; без предлога — <strong>ему, им</strong>.' },
+            { html: 'Начальная <strong>Н</strong> пишется только после предлогов, оканчивающихся на согласный (<strong>с ним, к нему</strong>); после предлогов на гласный — <strong>у её, по ему</strong>.' },
+            { html: 'Начальная <strong>Н</strong> пишется после предлогов, требующих винительного падежа (<strong>на него, про неё</strong>), и не пишется после всех остальных (<strong>с им, по ему, у её</strong>).' }
+          ],
+          explanation: '<p><strong>Н пишется</strong> у местоимений <strong>он, она, оно, они</strong> после непроизводных предлогов и после производных, требующих родительного падежа: <strong>с ним, по нему, к нему, у неё, вокруг него, мимо неё, около них</strong>.</p><p><strong>Н не пишется</strong> после производных предлогов с дательным падежом: <strong>вопреки ему, наперекор им, согласно ему, благодаря ей, навстречу ему</strong>. Без предлога — <strong>ему, её, им</strong>.</p><p class="trap"><strong>Ловушка:</strong> «вопреки нему» — ошибка; после <em>вопреки</em> нужен дательный падеж и форма <em>ему</em> без Н.</p>'
+        },
+        {
+          id: 14,
+          section: '§ 46',
+          title: 'НЕ и НИ в местоимениях',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'В неопределённых местоимениях — только ударная приставка <strong>НЕ-</strong>: <strong>не́кто, не́который, не́кий</strong>. В отрицательных под ударением — <strong>НЕ-</strong>, без ударения — <strong>НИ-</strong>: <strong>не́кого — никого́, не́чем — ниче́м</strong>. При наличии предлога пишется в три слова: <strong>ни у кого, ни с кем, ни о чём</strong>.', correct: true },
+            { html: 'В неопределённых местоимениях под ударением — <strong>НЕ-</strong>, без ударения — <strong>НИ-</strong> (<strong>не́кто — никто́</strong>); в отрицательных всегда <strong>НИ-</strong> (<strong>никого́, ниче́м</strong>), а при предлоге — слитно (<strong>ниукого, нисчем</strong>).' },
+            { html: 'В отрицательных местоимениях всегда <strong>НЕ-</strong> независимо от ударения (<strong>некого, нечем</strong>); в неопределённых — <strong>НИ-</strong> (<strong>никто, ничто</strong>); предлог не влияет на написание.' },
+            { html: '<strong>НЕ-</strong> пишется под ударением в отрицательных (<strong>не́кого, не́чем</strong>) и без ударения в неопределённых (<strong>некоторый</strong>); <strong>НИ-</strong> — только без ударения (<strong>никого</strong>); при предлоге — через дефис (<strong>ни-у-кого</strong>).' }
+          ],
+          explanation: '<p><strong>Неопределённые:</strong> только ударная приставка <strong>НЕ-</strong> — <strong>не́кто, не́который, не́кий, не́что</strong>. Безударного варианта с НИ- здесь нет.</p><p><strong>Отрицательные:</strong> под ударением <strong>НЕ-</strong>, без ударения <strong>НИ-</strong> — <strong>не́кого — никого́, не́чем — ниче́м, не́когда — никогда́</strong>.</p><p><strong>Предлог</strong> разрывает местоимение на три слова: <strong>ни у кого, ни с кем, ни о чём</strong>. Пишется раздельно, не через дефис.</p><p class="trap"><strong>Проверка:</strong> поставьте ударение. Если на приставке — НЕ-, если приставка безударная — НИ- (в отрицательных).</p>'
+        },
+        {
+          id: 15,
+          section: '§ 46',
+          title: 'Дефис в неопределённых местоимениях',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Частицы <strong>кое-, -то, -либо, -нибудь</strong> в неопределённых местоимениях пишутся через дефис: <strong>кое-кто, кто-то, что-либо, кому-нибудь</strong>.', correct: true },
+            { html: 'С <strong>кое-</strong> местоимения пишутся слитно (<strong>коекто</strong>), а частицы <strong>-то, -либо, -нибудь</strong> — раздельно (<strong>кто то, что либо</strong>).' },
+            { html: 'Через дефис пишутся только частицы <strong>-то</strong> и <strong>-нибудь</strong> (<strong>кто-то, кому-нибудь</strong>); <strong>кое-</strong> и <strong>-либо</strong> пишутся слитно (<strong>коекто, чтолибо</strong>).' },
+            { html: 'Дефис ставится, если местоимение стоит в именительном падеже (<strong>кое-кто, кто-то</strong>); в косвенных падежах частицы пишутся раздельно (<strong>кому нибудь, кое у кого</strong>).' }
+          ],
+          explanation: '<p><strong>Через дефис</strong> пишутся частицы <strong>кое-, -то, -либо, -нибудь</strong>: <strong>кое-кто, кое-какой, кто-то, что-либо, кому-нибудь</strong>.</p><p><strong>Исключение-предлог:</strong> если после <em>кое-</em> стоит предлог, частица пишется отдельно: <strong>кое с кем, кое у кого</strong>.</p><p class="trap"><strong>Не путайте:</strong> <em>всё-таки</em> — это наречие с частицей <em>-таки</em>, а не местоимение; но дефис там тоже есть.</p>'
+        },
+        {
+          id: 16,
+          section: '§ 48',
+          title: 'Ь в глагольных формах',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>Ь</strong> пишется в инфинитиве (<strong>умывать — умываться, беречься</strong>; ср. 3-е лицо: <strong>умывается, ему удастся</strong>), во 2-м лице ед. ч. (<strong>купаешь — купаешься, возвратишься</strong>), в повелительном наклонении после согласных (<strong>исправь — исправьте, спрячься</strong>; <em>исключение: ляг — лягте</em>) и в возвратном суффиксе после гласной (<strong>вернусь, вернитесь, вернулись</strong>).', correct: true },
+            { html: 'В глаголах на <strong>-тся</strong> всегда пишется <strong>Ь</strong>, потому что это возвратный суффикс (<strong>умывается, удастся</strong>); в формах на <strong>-ться</strong> мягкий знак не пишется (<strong>умыватьца, беречся</strong>).' },
+            { html: '<strong>Ь</strong> пишется в инфинитиве и 2-м лице ед. ч., но не пишется в повелительном наклонении (<strong>исправ, спряч, ляг</strong>); в возвратном суффиксе после гласной также не пишется (<strong>вернус, вернулис</strong>).' },
+            { html: '<strong>Ь</strong> нужен только там, где можно задать вопрос «что делать?» (<strong>умываться, купаешься, исправьте</strong>); если вопрос «что делает?» — <strong>Ь</strong> не пишется (<strong>умывается, удастся</strong>).' }
+          ],
+          explanation: '<p><strong>Четыре позиции:</strong> инфинитив — <strong>умываться, беречься</strong>; 2-е лицо ед. ч. — <strong>купаешься, возвратишься</strong>; повелительное наклонение после согласных — <strong>исправь, исправьте, спрячься</strong>; возвратный суффикс после гласной — <strong>вернусь, вернитесь, вернулись</strong>.</p><p><strong>Исключение:</strong> <em>ляг — лягте</em> (после <em>г</em> Ь не пишется).</p><p><strong>Проверка -тся/-ться:</strong> задайте вопрос. «Что делать?» — <strong>-ться</strong>; «что делает / сделает?» — <strong>-тся</strong>: <em>ему удастся</em>, <em>надо умываться</em>.</p><p class="trap"><strong>Ловушка:</strong> наличие возвратного <em>-ся</em> само по себе не доказывает Ь: <em>умывается</em> — без Ь.</p>'
+        },
+        {
+          id: 17,
+          section: '§ 48',
+          title: 'Суффиксы -ова-/-ева- и -ыва-/-ива-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Если в 1-м лице ед. ч. настоящего или будущего времени глагол оканчивается на <strong>-ую/-юю</strong>, пишем <strong>-ова-/-ева-</strong>: <strong>беседовать — беседую, танцевать — танцую</strong>. Если на <strong>-ываю/-иваю</strong> — <strong>-ыва-/-ива-</strong>: <strong>откладывать — откладываю, развеивать — развеиваю</strong>.<span class="examples">Запомните с <strong>-ева-</strong>: <em>застревать, затмевать, намереваться, продлевать</em>.</span>', correct: true },
+            { html: 'Если в 1-м лице оканчивается на <strong>-ую/-юю</strong>, пишется <strong>-ыва-/-ива-</strong> (<strong>беседывать — беседую</strong>); если на <strong>-ываю/-иваю</strong> — <strong>-ова-/-ева-</strong> (<strong>откладовывать — откладываю</strong>).' },
+            { html: 'Написание зависит от ударения: под ударением — <strong>-ова-/-ева-</strong> (<strong>беседовать, танцевать</strong>), без ударения — <strong>-ыва-/-ива-</strong> (<strong>откладывать, развеивать</strong>); запомненные слова с <strong>-ева-</strong> — исключения.' },
+            { html: 'Выбор зависит от конечного гласного инфинитива: перед <strong>-ть</strong> после твёрдого согласного — <strong>-ова-</strong> (<strong>беседовать</strong>), после мягкого — <strong>-ева-</strong> (<strong>танцевать</strong>); <strong>-ыва-/-ива-</strong> пишутся только в глаголах несовершенного вида на <strong>-ать</strong>.' }
+          ],
+          explanation: '<p><strong>Метод проверки:</strong> поставьте глагол в 1-е лицо ед. ч. настоящего или будущего времени.</p><ul><li><strong>-ую/-юю → -ова-/-ева-</strong>: беседовать — беседую, танцевать — танцую, рисовать — рисую.</li><li><strong>-ываю/-иваю → -ыва-/-ива-</strong>: откладывать — откладываю, развеивать — развеиваю, рассказывать — рассказываю.</li></ul><p><strong>Запомните:</strong> <em>застревать, затмевать, намереваться, продлевать</em> пишутся с <strong>-ева-</strong>.</p><p class="trap"><strong>Ловушка:</strong> не подставляйте инфинитив «на слух» и не полагайтесь на ударение; решает форма 1-го лица.</p>'
+        },
+        {
+          id: 18,
+          section: '§ 48',
+          title: 'Обез-/обес- и гласная перед -л-',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Переходные глаголы пишутся с суффиксом <strong>-и-</strong>: <strong>обезлесить</strong> — лишить леса, <strong>обессилить врага</strong>. Непереходные — с <strong>-е-</strong>: <strong>обезлесеть</strong> — лишиться леса, <strong>обессилеть самому</strong>.<span class="examples">Перед <strong>-л-</strong> в прошедшем времени пишется та же гласная, что в инфинитиве: <strong>веял — веять, верил — верить, слышал — слышать</strong>.</span>', correct: true },
+            { html: 'Переходные глаголы пишутся с <strong>-е-</strong> (<strong>обезлесеть край, обессилеть врага</strong>), непереходные — с <strong>-и-</strong> (<strong>обезлесить самому, обессилить</strong>); перед <strong>-л-</strong> всегда пишется <strong>-е-</strong> (<strong>веел, слышел</strong>).' },
+            { html: 'Выбор <strong>-и-/-е-</strong> зависит от ударения: под ударением — <strong>-и-</strong> (<strong>обезле́сить</strong>), без ударения — <strong>-е-</strong> (<strong>обезле́сеть</strong>); перед <strong>-л-</strong> пишется гласная 1-го лица (<strong>вею — веял</strong>).' },
+            { html: 'Переходность определяют по вопросу «что делать?»: если глагол отвечает на него, пишется <strong>-е-</strong> (<strong>обезлесеть</strong>), а если «что сделать?» — <strong>-и-</strong> (<strong>обезлесить</strong>); перед <strong>-л-</strong> всегда сохраняется <strong>-а-</strong>.' }
+          ],
+          explanation: '<p><strong>Переходный — -и-:</strong> действие переходит на объект, можно спросить «лишить кого/чего?» — <strong>обезлесить край</strong> (лишить леса), <strong>обессилить врага</strong> (лишить сил).</p><p><strong>Непереходный — -е-:</strong> действие происходит с самим субъектом — <strong>обезлесеть</strong> (лишиться леса), <strong>обессилеть</strong> (лишиться сил самому).</p><p><strong>Перед -л-</strong> в прошедшем времени — гласная инфинитива: <strong>веял — веять, верил — верить, слышал — слышать, клеил — клеить</strong>.</p><p class="trap"><strong>Ловушка:</strong> проверяйте переходность смыслом «лишить кого-то» / «лишиться самому», а не видом глагола.</p>'
+        },
+        {
+          id: 19,
+          section: '§ 50',
+          title: 'Образование причастий',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Действительные настоящего времени — от основы настоящего времени с <strong>-ущ-/-ющ-</strong> (I спряжение: <strong>стерегущий, тающий</strong>) и <strong>-ащ-/-ящ-</strong> (II спряжение: <strong>вертящий, кричащий</strong>). Действительные прошедшего времени — от основы инфинитива с <strong>-вш-, -ш-</strong> (<strong>принесший, клеивший</strong>). Страдательные настоящего времени — с <strong>-ем-/-ом-</strong> (I спряжение: <strong>посылаемый</strong>) и <strong>-им-</strong> (II спряжение: <strong>слышимый</strong>). Страдательные прошедшего времени — с <strong>-т-, -нн-, -енн-</strong> (<strong>открытый, посеянный, застеленный</strong>).', correct: true },
+            { html: 'Действительные настоящего времени: I спряжение — <strong>-ащ-/-ящ-</strong> (<strong>стерегащий, таящий</strong>), II спряжение — <strong>-ущ-/-ющ-</strong> (<strong>вертющий, кричующий</strong>); страдательные настоящего времени: I — <strong>-им-</strong> (<strong>посылаимый</strong>), II — <strong>-ем-</strong> (<strong>слышемый</strong>).' },
+            { html: 'Действительные прошедшего времени образуются от основы настоящего времени суффиксами <strong>-ущ-/-вш-</strong> (<strong>принесущий, клеящий</strong>); страдательные прошедшего времени — только суффиксом <strong>-т-</strong> (<strong>посеятый, застелетый</strong>); остальные формы — исключения.' },
+            { html: 'Действительные причастия образуются только от глаголов I спряжения, страдательные — только от II; настоящего времени — суффиксы <strong>-ем-, -им-</strong>, прошедшего — <strong>-ущ-, -ющ-</strong>; следовательно, <strong>слышимый</strong> — действительное, а <strong>тающий</strong> — страдательное.' }
+          ],
+          explanation: '<p><strong>Действительные:</strong> настоящее время — от основы настоящего времени, <strong>-ущ-/-ющ-</strong> (I) и <strong>-ащ-/-ящ-</strong> (II): <strong>стерегущий, тающий; вертящий, кричащий</strong>. Прошедшее время — от инфинитива, <strong>-вш-, -ш-</strong>: <strong>принесший, клеивший</strong>.</p><p><strong>Страдательные:</strong> настоящее время — <strong>-ем-/-ом-</strong> (I) и <strong>-им-</strong> (II): <strong>посылаемый, слышимый</strong>. Прошедшее время — <strong>-т-, -нн-, -енн-</strong>: <strong>открытый, посеянный, застеленный</strong>.</p><p class="trap"><strong>Алгоритм:</strong> сначала залог, затем время, затем основа и спряжение. Не переставляйте эти шаги.</p>'
+        },
+        {
+          id: 20,
+          section: '§ 51',
+          title: 'Гласные в суффиксах причастий',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'В <strong>-ущ-/-ющ-, -ащ-/-ящ-</strong> гласная определяется по 3-му лицу множественного числа глагола (<strong>пишут → пишущий, дышат → дышащий</strong>); в <strong>-ем-/-им-</strong> — по 3-му лицу единственного числа (<strong>решает → решаемый, судит → судимый</strong>; <em>исключение: движимый</em>); перед <strong>-вш-, -ш-, -нн-</strong> — гласная инфинитива (<strong>клеить → клеивший, убрать → убранный</strong>); от глаголов на <strong>-ить, -ти, -чь</strong> в <strong>-енн-</strong> пишется <strong>е/ё</strong> (<strong>выстроить → выстроенный, обречь → обречённый</strong>).', correct: true },
+            { html: 'В <strong>-ущ-/-ющ-, -ащ-/-ящ-</strong> гласная определяется по 3-му лицу единственного числа (<strong>пишет — пишущий, дышит — дышащий</strong>), а в <strong>-ем-/-им-</strong> — по 3-му лицу множественного числа (<strong>решают — решаемый, судят — судимый</strong>).' },
+            { html: 'В причастиях перед <strong>-вш-, -ш-, -нн-</strong> пишется гласная 3-го лица множественного числа (<strong>клеят — клеявший, уберут — уберянный</strong>); от глаголов на <strong>-ить, -ти, -чь</strong> в <strong>-енн-</strong> всегда пишется <strong>и</strong> (<strong>выстроинный, обречинный</strong>).' },
+            { html: 'В <strong>-ущ-/-ющ-</strong> пишется только <strong>-ющ-</strong> после гласных (<strong>тающий</strong>), а <strong>-ащ-/-ящ-</strong> — только после шипящих (<strong>кричащий</strong>); <strong>-ем-</strong> пишется у всех глаголов II спряжения, кроме <strong>движимый</strong>.' }
+          ],
+          explanation: '<p><strong>Настоящее время:</strong> в <strong>-ущ-/-ющ-, -ащ-/-ящ-</strong> смотрите на 3-е лицо множественного числа: <strong>пишут → пишущий, дышат → дышащий</strong>. В <strong>-ем-/-им-</strong> — на 3-е лицо единственного числа: <strong>решает → решаемый, судит → судимый</strong>. Исключение: <strong>движимый</strong>.</p><p><strong>Прошедшее время:</strong> перед <strong>-вш-, -ш-, -нн-</strong> сохраняется гласная инфинитива: <strong>клеить → клеивший, убрать → убранный, посеять → посеянный</strong>. В <strong>-енн-</strong> от глаголов на <strong>-ить, -ти, -чь</strong> пишется <strong>е/ё</strong>: <strong>выстроить → выстроенный, обречь → обречённый</strong>.</p><p class="trap"><strong>Ловушка:</strong> для <strong>-ущ-/-ющ-</strong> нужна форма <em>множественного</em> числа, а для <strong>-ем-/-им-</strong> — <em>единственного</em>.</p>'
+        },
+        {
+          id: 21,
+          section: '§ 51',
+          title: 'Н и НН в причастиях, отглагольных прилагательных и существительных',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: '<strong>НН</strong> в полных причастиях при наличии приставки (кроме <strong>не-</strong>), зависимого слова, у причастий совершенного вида без приставки или при значении временного состояния (<strong>поломанный, ломанный на куски, купленный, раненный в бою</strong>), а также в <strong>-ованный/-еванный</strong> (<strong>взволнованный</strong>; но <em>кованый, жеваный, клеваный</em>) и в исключениях (<em>деланный, желанный, медленный, священный, невиданный, нежданный</em> и др.).<span class="examples">Одна <strong>Н</strong> — в кратких причастиях (<strong>солдат ранен</strong>) и отглагольных прилагательных без приставки и зависимых слов (<strong>печёный, некошеная трава, названый брат</strong>). В существительных — как в производящей основе (<strong>священник, вареник</strong>; искл. <em>приданое</em>).</span>', correct: true },
+            { html: '<strong>НН</strong> пишется во всех полных прилагательных и причастиях, образованных от глаголов (<strong>печёный, кошеный, названный брат</strong>); <strong>одна Н</strong> — только в кратких формах (<strong>солдат ранен, речь торжественна</strong>) и в существительных (<strong>священник, вареник</strong>).' },
+            { html: '<strong>НН</strong> пишется только при наличии приставки (<strong>поломанный, купленный</strong>); без приставки всегда одна <strong>Н</strong> (<strong>ломанный на куски, раненный в бою</strong>); в <strong>-ованный/-еванный</strong> — всегда <strong>НН</strong> (<strong>кованный, жеванный, клёванный</strong>).' },
+            { html: 'В кратких причастиях — <strong>НН</strong>, как в полных (<strong>солдат раненный</strong>); в отглагольных прилагательных — одна <strong>Н</strong> (<strong>печёный</strong>); в существительных всегда <strong>НН</strong> (<strong>священник, вареник, приданое</strong>).' }
+          ],
+          explanation: '<p><strong>НН в полных причастиях:</strong> есть приставка, кроме <strong>не-</strong> (<strong>поломанный</strong>); есть зависимое слово (<strong>ломанный на куски</strong>); глагол совершенного вида без приставки (<strong>купленный</strong>); значение временного состояния (<strong>раненный в бою</strong>); суффиксы <strong>-ованный/-еванный</strong> (<strong>взволнованный</strong>, но <em>кованый, жеваный, клеваный</em>).</p><p><strong>Исключения-прилагательные:</strong> <em>деланный, желанный, медленный, священный, невиданный, нежданный</em> и др. пишутся с НН.</p><p><strong>Одна Н:</strong> в кратких причастиях (<strong>солдат ранен</strong>) и отглагольных прилагательных без приставки и зависимых слов (<strong>печёный, некошеная трава, названый брат</strong>).</p><p><strong>В существительных</strong> — как в производящей основе: <strong>священник</strong> (священный), <strong>вареник</strong> (варёный); исключение — <strong>приданое</strong>.</p><p class="trap"><strong>Ловушка:</strong> краткое причастие — одна Н, краткое прилагательное сохраняет НН: <em>солдат ранен</em>, но <em>речь торжественна</em>.</p>'
+        },
+        {
+          id: 22,
+          section: '§ 54',
+          title: 'Наречия: -о/-а, Ь после шипящих, НЕ/НИ',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'С приставками <strong>в-, на-, за-</strong> на конце наречий пишется <strong>-о</strong>: <strong>вправо, направо, задолго</strong>. С приставками <strong>из-, до-, с-</strong> — <strong>-а</strong>: <strong>изредка, досуха, справа</strong>. С приставкой <strong>по-</strong> — <strong>-у</strong>: <strong>попусту, помногу</strong>.<span class="examples">После шипящих <strong>ж, ш, ч</strong> пишется <strong>Ь</strong>: <strong>настежь, сплошь, прочь</strong>; искл. <em>уж, замуж, невтерпёж</em>. В отрицательных наречиях под ударением — <strong>НЕ-</strong>, без ударения — <strong>НИ-</strong>: <strong>не́когда — никогда́, не́где — нигде́</strong>.</span>', correct: true },
+            { html: 'С приставками <strong>в-, на-, за-</strong> — <strong>-а</strong> (<strong>вправа, направа, задолга</strong>), с <strong>из-, до-, с-</strong> — <strong>-о</strong> (<strong>изредко, досухо, справо</strong>), с <strong>по-</strong> — <strong>-е</strong> (<strong>попусте, помноге</strong>).' },
+            { html: 'После шипящих на конце наречий <strong>Ь</strong> не пишется (<strong>настеж, сплош, проч</strong>), кроме слов <strong>уж, замуж, невтерпёж</strong>; в отрицательных наречиях под ударением пишется <strong>НИ-</strong>, без ударения <strong>НЕ-</strong> (<strong>ни́когда — негде́</strong>).' },
+            { html: 'Написание конечной гласной зависит от ударения: под ударением — <strong>-о</strong>, без ударения — <strong>-а</strong>; поэтому <strong>на́право, за́долго</strong>, но <strong>и́зредка, до́суха</strong>. В отрицательных наречиях всегда пишется <strong>НИ-</strong>.' }
+          ],
+          explanation: '<p><strong>Конечная гласная:</strong> приставки <strong>в-, на-, за-</strong> → <strong>-о</strong> (<strong>вправо, направо, задолго</strong>); <strong>из-, до-, с-</strong> → <strong>-а</strong> (<strong>изредка, досуха, справа</strong>); <strong>по-</strong> → <strong>-у</strong> (<strong>попусту, помногу</strong>).</p><p><strong>Ь после шипящих:</strong> <strong>настежь, сплошь, прочь</strong>. Исключения: <strong>уж, замуж, невтерпёж</strong> — без Ь.</p><p><strong>НЕ/НИ:</strong> под ударением <strong>НЕ-</strong>, без ударения <strong>НИ-</strong> — <strong>не́когда — никогда́, не́где — нигде́</strong>.</p><p class="trap"><strong>Мнемоника:</strong> «из окна, до окна, с окна» → <strong>-а</strong>; «в окно, на окно, за окно» → <strong>-о</strong>.</p>'
+        },
+        {
+          id: 23,
+          section: '§ 54',
+          title: 'Слитное написание наречий',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Слитно — от прилагательных, наречий, собирательных числительных (кроме сочетаний с <strong>по</strong>: <strong>по двое, по трое</strong>) и местоимений: <strong>сгоряча, вслепую, отныне, вчетвером, вовсю</strong>; искл. <em>на боковую, на мировую, на попятную</em>; при гласной с <strong>в-</strong> раздельно: <strong>в открытую</strong>.<span class="examples">Слитно — от форм без приставки: <strong>впотьмах, насмарку, вдребезги, дотла</strong>; пространство и время: <strong>вниз, вверх, снизу, наконец, сначала</strong>; от существительных без пояснительных слов: <strong>глядел вдаль, идти навстречу</strong>; с пояснением раздельно: <strong>в даль моря</strong>.</span>', correct: true },
+            { html: 'Наречия от прилагательных, наречий и местоимений всегда пишутся слитно, в том числе с <strong>по-</strong> (<strong>подвое, потрое</strong>); исключения <strong>на боковую, на мировую</strong> пишутся раздельно; наречия от существительных всегда слитны (<strong>в даль моря, на встречу с другом</strong>).' },
+            { html: 'Наречия от форм без приставки пишутся раздельно (<strong>в потьмах, на смарку, в дребезги</strong>); пространственно-временные — через дефис (<strong>в-низ, на-конец</strong>); сочетания с пояснением — слитно (<strong>вдаль моря</strong>).' },
+            { html: 'Слитно пишутся только наречия на <strong>-о/-е</strong> (<strong>вслепую, сгоряча</strong>); сочетания с существительными всегда раздельны (<strong>в даль, на встречу</strong>); слова <strong>впотьмах, насмарку</strong> — исключения и пишутся раздельно.' }
+          ],
+          explanation: '<p><strong>Слитно:</strong> от прилагательных, наречий, собирательных числительных и местоимений: <strong>сгоряча, вслепую, отныне, вчетвером, вовсю</strong>. Исключения: <em>на боковую, на мировую, на попятную</em>; раздельно при гласной с <strong>в-</strong>: <strong>в открытую</strong>.</p><p><strong>Без приставки не употребляется:</strong> <strong>впотьмах, насмарку, вдребезги, дотла</strong>.</p><p><strong>Пространство и время:</strong> <strong>вниз, вверх, снизу, наконец, сначала</strong>.</p><p><strong>От существительных:</strong> без пояснительных слов — слитно (<strong>глядел вдаль, идти навстречу</strong>); с пояснением — раздельно (<strong>в даль моря</strong>).</p><p class="trap"><strong>Ловушка:</strong> <em>по двое, по трое</em> — раздельно, но <em>вчетвером</em> — слитно; смотрите на разряд числительного и конструкцию.</p>'
+        },
+        {
+          id: 24,
+          section: '§ 54',
+          title: 'Раздельное написание наречий',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Раздельно — сочетания, сохранившие падежные формы (<strong>на карачки — на карачках, под мышку — под мышкой</strong>); повторы существительных с предлогом или творительным падежом (<strong>душа в душу, дурак дураком</strong>); от существительных на гласную и в устойчивых сочетаниях (<strong>в одиночку, без устали, в упор</strong>), во множественном числе (<strong>в ногах, на глазах</strong>).<span class="examples">Запомните: <em>до зарезу, с ходу, с виду, на славу, на бегу, на диво, по совести, с ведома, с размаху, на совесть</em>.</span>', correct: true },
+            { html: 'Раздельно пишутся только повторы существительных (<strong>душа в душу, дурак дураком</strong>); все остальные наречия от существительных пишутся слитно (<strong>в одиночку, в упор, на карачках</strong>); устойчивые сочетания <strong>с ходу, на бегу</strong> — исключения и пишутся слитно.' },
+            { html: 'Сочетания, сохранившие падежные формы, пишутся слитно (<strong>накарачки, подмышку</strong>); повторы с предлогом — через дефис (<strong>душа-в-душу</strong>); наречия от существительных на гласную — слитно (<strong>воодиночку, безустали</strong>); во множественном числе — раздельно (<strong>в ногах</strong>).' },
+            { html: 'Раздельно пишутся наречия, оканчивающиеся на <strong>-о/-е</strong> (<strong>на диво, с ходу</strong>), и все наречия с предлогами <strong>в, на, с</strong> (<strong>в даль, навстречу, сначала</strong>); остальные — слитно. Запомните: <strong>дозарезу</strong> и <strong>сразу</strong> пишутся слитно.' }
+          ],
+          explanation: '<p><strong>Раздельно:</strong> если сохранились падежные формы — <strong>на карачки — на карачках, под мышку — под мышкой</strong>; повторы с предлогом или творительным падежом — <strong>душа в душу, дурак дураком</strong>.</p><p><strong>Существительное на гласную или устойчивое сочетание:</strong> <strong>в одиночку, без устали, в упор</strong>. Во множественном числе: <strong>в ногах, на глазах</strong>.</p><p><strong>Запомните раздельные сочетания:</strong> <em>до зарезу, с ходу, с виду, на славу, на бегу, на диво, по совести, с ведома, с размаху, на совесть</em>.</p><p class="trap"><strong>Ловушка:</strong> <em>на карачках</em> — раздельно, хотя есть приставка <em>на-</em>; проверяйте сохранение падежной формы.</p>'
+        },
+        {
+          id: 25,
+          section: '§ 54',
+          title: 'Дефисное написание наречий',
+          question: 'Выберите верную формулировку правила и примеры к нему.',
+          options: [
+            { html: 'Через дефис — с приставкой <strong>по-</strong> и суффиксами <strong>-ому, -ему, -ски (-цки), -ьи</strong>: <strong>по-доброму, по-дружески, по-собачьи, по-латыни, по-унтерофицерски</strong>. С <strong>в-/во-</strong> от порядковых числительных: <strong>во-вторых, в-третьих, в-двадцать-пятых</strong>. Повторы и синонимы: <strong>быстро-быстро, нежданно-негаданно, тихо-смирно</strong>. С частицами <strong>-то, -либо, -нибудь, кое-, -таки</strong>: <strong>когда-то, кое-где, всё-таки</strong>. Термин: <strong>на-гора́</strong>.', correct: true },
+            { html: 'Через дефис пишутся все наречия с приставкой <strong>по-</strong>, включая <strong>по двое, по трое</strong>; с <strong>в-/во-</strong> — только порядковые числительные (<strong>во-первых, во-вторых</strong>); частицы <strong>-то, -либо, -нибудь</strong> пишутся раздельно (<strong>когда то, что либо</strong>); <strong>на-гора</strong> — исключение, пишется слитно.' },
+            { html: 'Через дефис пишутся только наречия с <strong>по-</strong> (<strong>по-доброму, по-дружески</strong>); от порядковых числительных — слитно (<strong>вовторых, втретьих</strong>); повторы — раздельно (<strong>быстро быстро</strong>); <strong>кое-где</strong> — исключение.' },
+            { html: 'Дефис пишется в наречиях с <strong>по-</strong>, если они оканчиваются на <strong>-ому/-ему</strong>, и в повторах (<strong>по-доброму, быстро-быстро</strong>); формы <strong>по-собачьи, по-латыни, по-унтерофицерски</strong> и <strong>в-двадцать-пятых</strong> пишутся раздельно, так как не оканчиваются на <strong>-ому/-ему</strong>; <strong>кое-где</strong> — слитно.' }
+          ],
+          explanation: '<p><strong>Дефис:</strong> <strong>по-</strong> + <strong>-ому, -ему, -ски (-цки), -ьи</strong> — <strong>по-доброму, по-дружески, по-собачьи, по-латыни, по-унтерофицерски</strong>. С <strong>в-/во-</strong> от порядковых: <strong>во-вторых, в-третьих, в-двадцать-пятых</strong>.</p><p><strong>Повторы и синонимы:</strong> <strong>быстро-быстро, нежданно-негаданно, тихо-смирно</strong>.</p><p><strong>Частицы:</strong> <strong>-то, -либо, -нибудь, кое-, -таки</strong> — <strong>когда-то, кое-где, всё-таки</strong>. Термин: <strong>на-гора́</strong>.</p><p class="trap"><strong>Ловушка:</strong> <em>по двое, по трое</em> — не наречие с приставкой, а сочетание предлога с числительным, поэтому раздельно. <em>По-доброму</em> — дефис.</p>'
+        }
+      ];
+
+      const LETTERS = ['А', 'Б', 'В', 'Г'];
+      const THEME_KEY = 'orthography-trainer-theme';
+      const ALL_IDS = QUIZ.map((q) => q.id);
+      const BY_ID = new Map(QUIZ.map((q) => [q.id, q]));
+      QUIZ.forEach((q) => {
+        q.correctIndex = q.options.findIndex((option) => option.correct === true);
+      });
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const state = {
+        orderMode: 'seq',
+        checkMode: 'instant',
+        ids: ALL_IDS.slice(),
+        order: ALL_IDS.slice(),
+        answers: {},
+        optionOrders: {},
+        resultVisible: false,
+        scope: 'all',
+        wrongIds: [],
+        activeId: 1
+      };
+
+      const els = {
+        quiz: document.getElementById('quiz'),
+        quizHeading: document.querySelector('.quiz-heading'),
+        toolbar: document.getElementById('quizToolbar'),
+        currentLabel: document.getElementById('currentLabel'),
+        answeredLabel: document.getElementById('answeredLabel'),
+        progressBar: document.getElementById('progressBar'),
+        progressFill: document.getElementById('progressFill'),
+        liveScore: document.getElementById('liveScore'),
+        ticketNav: document.getElementById('ticketNav'),
+        scopePill: document.getElementById('scopePill'),
+        scopeText: document.getElementById('scopeText'),
+        showAllBtn: document.getElementById('showAllBtn'),
+        finishPanel: document.getElementById('finishPanel'),
+        finishHint: document.getElementById('finishHint'),
+        finishBtn: document.getElementById('finishBtn'),
+        result: document.getElementById('result'),
+        actionbar: document.getElementById('actionbar'),
+        barStatus: document.getElementById('barStatus'),
+        barSub: document.getElementById('barSub'),
+        barActions: document.getElementById('barActions'),
+        themeToggle: document.getElementById('themeToggle'),
+        toast: document.getElementById('toast'),
+        live: document.getElementById('live'),
+        restartBtn: document.getElementById('restartBtn'),
+        confirmDialog: document.getElementById('confirmDialog'),
+        confirmTitle: document.getElementById('confirmTitle'),
+        confirmText: document.getElementById('confirmText'),
+        confirmOk: document.getElementById('confirmOk'),
+        themeColor: document.getElementById('themeColor')
+      };
+
+      let toastTimer = 0;
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+      }
+
+      function plural(number, one, few, many) {
+        const abs = Math.abs(number) % 100;
+        const last = abs % 10;
+        if (abs > 10 && abs < 20) return many;
+        if (last === 1) return one;
+        if (last >= 2 && last <= 4) return few;
+        return many;
+      }
+
+      function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        })[character]);
+      }
+
+      function isRevealed(entry) {
+        if (!entry) return false;
+        return state.checkMode === 'instant' ? Boolean(entry.checked) : state.resultVisible;
+      }
+
+      function optionsLocked(entry) {
+        if (state.checkMode === 'instant') return Boolean(entry && entry.checked);
+        return state.resultVisible;
+      }
+
+      function countAnswered() {
+        return state.ids.reduce((count, id) => count + (state.answers[id] ? 1 : 0), 0);
+      }
+
+      function getStats() {
+        const answeredIds = state.ids.filter((id) => state.answers[id]);
+        const wrongIds = [];
+        let correct = 0;
+        answeredIds.forEach((id) => {
+          const q = BY_ID.get(id);
+          const entry = state.answers[id];
+          if (entry.selected === q.correctIndex) correct += 1;
+          else wrongIds.push(id);
+        });
+        const answered = answeredIds.length;
+        const total = state.ids.length;
+        return {
+          answered,
+          total,
+          correct,
+          wrong: answered - correct,
+          unanswered: total - answered,
+          wrongIds,
+          percent: answered ? Math.round((correct / answered) * 100) : 0
+        };
+      }
+
+      function announce(message) {
+        if (!els.live) return;
+        els.live.textContent = '';
+        window.setTimeout(() => { els.live.textContent = message; }, 30);
+      }
+
+      function showToast(message) {
+        if (!els.toast) return;
+        window.clearTimeout(toastTimer);
+        els.toast.textContent = message;
+        els.toast.classList.add('is-visible');
+        toastTimer = window.setTimeout(() => {
+          els.toast.classList.remove('is-visible');
+        }, 2800);
+      }
+
+      function getStoredTheme() {
+        try {
+          const value = localStorage.getItem(THEME_KEY);
+          return value === 'dark' || value === 'light' ? value : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function applyTheme(theme, persist) {
+        const safeTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = safeTheme;
+        if (els.themeColor) els.themeColor.content = safeTheme === 'dark' ? '#11141a' : '#f4f0e8';
+        if (els.themeToggle) {
+          els.themeToggle.setAttribute('aria-label', safeTheme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+          els.themeToggle.title = safeTheme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+          els.themeToggle.innerHTML = safeTheme === 'dark'
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"></path></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.4A8.5 8.5 0 0 1 9.6 3.6 8.5 8.5 0 1 0 20.4 14.4Z"/></svg>';
+        }
+        if (persist) {
+          try { localStorage.setItem(THEME_KEY, safeTheme); } catch (error) { /* storage may be unavailable */ }
+        }
+      }
+
+      function scrollBehavior() {
+        return prefersReducedMotion.matches ? 'auto' : 'smooth';
+      }
+
+      function measureToolbar() {
+        if (!els.toolbar) return;
+        const height = Math.ceil(els.toolbar.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--toolbar-offset', `${height}px`);
+      }
+
+      function scrollPageTo(top, smooth = true) {
+        if (!smooth || prefersReducedMotion.matches) {
+          const doc = document.documentElement;
+          const previous = doc.style.scrollBehavior;
+          doc.style.scrollBehavior = 'auto';
+          window.scrollTo(0, Math.max(0, top));
+          doc.style.scrollBehavior = previous;
+          return;
+        }
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+
+      function smartScrollTo(top) {
+        const distance = Math.abs(window.scrollY - top);
+        scrollPageTo(top, distance < window.innerHeight * 2.5);
+      }
+
+      function scrollToQuizStart() {
+        if (!els.quiz) return;
+        const target = els.quizHeading || els.quiz;
+        const top = target.getBoundingClientRect().top + window.scrollY - (els.toolbar ? els.toolbar.offsetHeight : 0) - 14;
+        smartScrollTo(top);
+      }
+
+      function scrollToResult() {
+        if (!els.result || els.result.hidden) return;
+        const heading = els.result.querySelector('h2');
+        if (heading) heading.focus({ preventScroll: true });
+        const top = els.result.getBoundingClientRect().top + window.scrollY - (els.toolbar ? els.toolbar.offsetHeight : 0) - 16;
+        scrollPageTo(top, false);
+      }
+
+      function scrollToFirstUnanswered() {
+        const firstId = state.ids.find((id) => !state.answers[id]);
+        if (!firstId) {
+          showToast('Пропущенных вопросов нет');
+          return;
+        }
+        const card = document.getElementById(`card-${firstId}`);
+        if (!card) return;
+        const top = card.getBoundingClientRect().top + window.scrollY - (els.toolbar ? els.toolbar.offsetHeight : 0) - 14;
+        smartScrollTo(top);
+        card.focus({ preventScroll: true });
+      }
+
+      function startRun(scope, options = {}) {
+        const subset = scope === 'mistakes' ? (options.ids || []).slice() : ALL_IDS.slice();
+        if (!subset.length) return;
+
+        state.scope = scope;
+        state.ids = subset;
+        state.answers = {};
+        state.resultVisible = false;
+        state.wrongIds = [];
+        state.optionOrders = {};
+        state.ids.forEach((id) => {
+          state.optionOrders[id] = shuffle([0, 1, 2, 3]);
+        });
+        state.order = state.orderMode === 'random' ? shuffle(state.ids.slice()) : state.ids.slice().sort((a, b) => a - b);
+        state.activeId = state.order[0];
+
+        hideResult();
+        renderQuiz();
+        renderNav();
+        syncScopeBadge();
+        updateAllChrome();
+        measureToolbar();
+
+        if (options.scrollToQuiz) {
+          window.requestAnimationFrame(scrollToQuizStart);
+        }
+      }
+
+      function renderQuiz() {
+        els.quiz.innerHTML = state.order.map((id) => cardHTML(BY_ID.get(id))).join('');
+        state.ids.forEach((id) => updateCard(id));
+      }
+
+      function cardHTML(q) {
+        const optionOrder = state.optionOrders[q.id] || [0, 1, 2, 3];
+        const optionsHTML = optionOrder.map((originalIndex, visibleIndex) => {
+          const option = q.options[originalIndex];
+          return `<button class="option" type="button" data-question="${q.id}" data-original="${originalIndex}" aria-pressed="false"><span class="option__letter" aria-hidden="true">${LETTERS[visibleIndex]}</span><span class="option__content"><span class="option__text">${option.html}</span><span class="option__state"></span></span></button>`;
+        }).join('');
+
+        return `<article class="card" id="card-${q.id}" data-id="${q.id}" aria-labelledby="title-${q.id}" tabindex="-1"><header class="card__header"><span class="card__num" aria-hidden="true">${String(q.id).padStart(2, '0')}</span><div class="card__heading"><div class="card__meta"><span>Билет ${q.id}</span><span class="card__section">${q.section}</span></div><h3 id="title-${q.id}">${q.title}</h3></div><span class="card__status" data-status hidden></span></header><p class="card__prompt">${q.question}</p><div class="options" role="group" aria-labelledby="title-${q.id}">${optionsHTML}</div><div class="cheatsheet" data-cheatsheet hidden><div class="cheatsheet__head"><span class="cheatsheet__badge" aria-hidden="true">§</span><h4>Шпаргалка для ответа</h4><span class="cheatsheet__tag">${q.section}</span></div><div class="cheatsheet__body">${q.explanation}</div></div></article>`;
+      }
+
+      function updateCard(id) {
+        const q = BY_ID.get(id);
+        const card = document.getElementById(`card-${id}`);
+        if (!q || !card) return;
+
+        const entry = state.answers[id];
+        const revealed = isRevealed(entry);
+        const selected = entry ? entry.selected : null;
+        const correctSelected = Boolean(entry && selected === q.correctIndex);
+        const locked = optionsLocked(entry);
+
+        card.classList.toggle('is-picked', Boolean(entry) && !revealed);
+        card.classList.toggle('is-correct', revealed && correctSelected);
+        card.classList.toggle('is-wrong', revealed && Boolean(entry) && !correctSelected);
+        card.dataset.revealed = revealed ? 'true' : 'false';
+
+        const status = card.querySelector('[data-status]');
+        if (status) {
+          status.className = 'card__status';
+          if (entry) {
+            status.hidden = false;
+            if (revealed) {
+              status.textContent = correctSelected ? '✓ Верно' : '✕ Ошибка';
+              status.classList.add(correctSelected ? 'status--ok' : 'status--bad');
+            } else {
+              status.textContent = 'Выбрано';
+              status.classList.add('status--picked');
+            }
+          } else {
+            status.hidden = true;
+            status.textContent = '';
+          }
+        }
+
+        card.querySelectorAll('.option').forEach((button) => {
+          const original = Number(button.dataset.original);
+          const isSelected = original === selected;
+          const isCorrectOption = original === q.correctIndex;
+
+          button.disabled = locked;
+          button.classList.toggle('is-selected', isSelected);
+          button.classList.toggle('is-correct', revealed && isCorrectOption);
+          button.classList.toggle('is-wrong', revealed && isSelected && !isCorrectOption);
+          button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+
+          const optionState = button.querySelector('.option__state');
+          if (optionState) {
+            if (revealed) {
+              if (isSelected && isCorrectOption) optionState.textContent = '✓ верно';
+              else if (isCorrectOption) optionState.textContent = '✓ верный ответ';
+              else if (isSelected) optionState.textContent = '✕ ваш выбор';
+              else optionState.textContent = '';
+            } else if (isSelected) {
+              optionState.textContent = 'выбрано';
+            } else {
+              optionState.textContent = '';
+            }
+          }
+        });
+
+        const sheet = card.querySelector('[data-cheatsheet]');
+        if (sheet) sheet.hidden = !revealed;
+      }
+
+      function refreshAllCards() {
+        state.ids.forEach((id) => updateCard(id));
+      }
+
+      function renderNav() {
+        const ids = state.ids.slice().sort((a, b) => a - b);
+        els.ticketNav.innerHTML = ids.map((id) => {
+          const q = BY_ID.get(id);
+          return `<button class="ticket-btn" type="button" data-id="${id}" aria-label="Билет ${id}: ${escapeHTML(q.title)}">${id}</button>`;
+        }).join('');
+        updateNavStates();
+      }
+
+      function updateNavStates() {
+        els.ticketNav.querySelectorAll('.ticket-btn').forEach((button) => {
+          const id = Number(button.dataset.id);
+          const q = BY_ID.get(id);
+          const entry = state.answers[id];
+          const revealed = isRevealed(entry);
+          const correct = Boolean(revealed && entry && entry.selected === q.correctIndex);
+          const active = id === state.activeId;
+
+          button.classList.toggle('is-correct', correct);
+          button.classList.toggle('is-wrong', revealed && Boolean(entry) && !correct);
+          button.classList.toggle('is-picked', Boolean(entry) && !revealed);
+          button.classList.toggle('is-active', active);
+          if (active) button.setAttribute('aria-current', 'true');
+          else button.removeAttribute('aria-current');
+
+          const status = revealed ? (correct ? 'верно' : 'ошибка') : (entry ? 'выбрано' : '');
+          button.setAttribute('aria-label', `Билет ${id}: ${q.title}${status ? `, ${status}` : ''}`);
+        });
+      }
+
+      function updateCurrentLabel() {
+        const q = BY_ID.get(state.activeId);
+        if (!q) return;
+        els.currentLabel.textContent = `Билет ${q.id}`;
+        els.currentLabel.title = q.title;
+      }
+
+      function updateProgress() {
+        const answered = countAnswered();
+        const total = state.ids.length;
+        const revealedMode = state.checkMode === 'instant' || state.resultVisible;
+        const stats = revealedMode ? getStats() : null;
+
+        els.answeredLabel.textContent = `Отвечено ${answered} из ${total}`;
+        els.progressBar.setAttribute('aria-valuemax', String(total));
+        els.progressBar.setAttribute('aria-valuenow', String(answered));
+        els.progressFill.style.width = `${total ? (answered / total) * 100 : 0}%`;
+        updateCurrentLabel();
+
+        els.liveScore.innerHTML = '';
+        if (revealedMode) {
+          if (answered > 0) {
+            els.liveScore.innerHTML = `<span class="score-pill score-pill--ok">Верно <strong>${stats.correct}</strong></span><span class="score-pill score-pill--bad">Ошибки <strong>${stats.wrong}</strong></span>`;
+          }
+        } else if (state.checkMode === 'end') {
+          els.liveScore.innerHTML = `<span class="score-pill">${state.resultVisible ? 'проверено' : 'проверка в конце'}</span>`;
+        }
+      }
+
+      function updateActionbar() {
+        const answered = countAnswered();
+        const total = state.ids.length;
+
+        if (state.checkMode === 'end' && !state.resultVisible) {
+          els.barStatus.textContent = answered ? `Выбрано ${answered} из ${total}` : 'Ответы проверятся в конце';
+          els.barSub.textContent = answered ? 'Можно менять ответы до проверки' : 'Выберите варианты в билетах';
+          els.barActions.innerHTML = `<button class="btn btn--primary" type="button" data-bar-action="check"${answered ? '' : ' disabled'}>Узнать результат</button>`;
+          return;
+        }
+
+        if (state.resultVisible) {
+          const stats = getStats();
+          els.barStatus.textContent = `${state.scope === 'mistakes' ? 'Повтор ошибок' : 'Итог'}: ${stats.correct} из ${stats.answered} верно`;
+          els.barSub.textContent = `${stats.wrong} ${plural(stats.wrong, 'ошибка', 'ошибки', 'ошибок')} · ${stats.unanswered} без ответа`;
+          const action = stats.wrong ? 'mistakes' : 'restart';
+          const label = stats.wrong ? `Повторить ошибки · ${stats.wrong}` : 'Пройти заново';
+          const resultButton = state.checkMode === 'instant'
+            ? '<button class="btn btn--ghost btn--icon" type="button" data-bar-action="result" aria-label="К результату" title="К результату">↓</button>'
+            : '';
+          els.barActions.innerHTML = `${resultButton}<button class="btn btn--primary" type="button" data-bar-action="${action}">${label}</button>`;
+          return;
+        }
+
+        const revealedMode = state.checkMode === 'instant';
+        if (revealedMode) {
+          const stats = getStats();
+          els.barStatus.textContent = answered ? `Отвечено ${answered} из ${total}` : 'Проверка сразу';
+          els.barSub.textContent = answered ? `Верно: ${stats.correct} · ошибки: ${stats.wrong}` : 'Выберите вариант в любом билете';
+          els.barActions.innerHTML = '<span class="bar-mode">ответ сразу</span>';
+        }
+      }
+
+      function updateFinishPanel() {
+        const visible = state.checkMode === 'end' && !state.resultVisible;
+        els.finishPanel.hidden = !visible;
+        if (!visible) return;
+        const answered = countAnswered();
+        const total = state.ids.length;
+        els.finishHint.textContent = answered
+          ? `Отвечено ${answered} из ${total}. Ответы можно менять до проверки.`
+          : 'Выберите хотя бы один вариант — и можно проверять.';
+        els.finishBtn.disabled = answered === 0;
+      }
+
+      function syncScopeBadge() {
+        if (state.scope === 'mistakes') {
+          els.scopePill.hidden = false;
+          els.scopeText.textContent = `Повтор ошибок · ${state.ids.length}`;
+        } else {
+          els.scopePill.hidden = true;
+        }
+      }
+
+      function updateAllChrome() {
+        updateNavStates();
+        updateProgress();
+        updateActionbar();
+        updateFinishPanel();
+      }
+
+      function syncSettingsUI() {
+        document.querySelectorAll('[data-order]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.order === state.orderMode));
+        });
+        document.querySelectorAll('[data-check]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.check === state.checkMode));
+        });
+      }
+
+      function hideResult() {
+        els.result.hidden = true;
+        els.result.innerHTML = '';
+      }
+
+      function renderResult() {
+        const stats = getStats();
+        if (!stats.answered) {
+          hideResult();
+          return;
+        }
+        state.wrongIds = stats.wrongIds.slice();
+
+        let summary;
+        if (stats.answered === stats.total && stats.correct === stats.total) {
+          summary = 'Все ответы верные. Можно проговорить шпаргалки вслух — и на экзамен.';
+        } else if (stats.wrong === 0) {
+          summary = 'Среди отвеченных билетов ошибок нет. Пропущенные можно пройти отдельно.';
+        } else if (stats.unanswered > 0) {
+          summary = 'Проверка открыта только для отвеченных билетов. Разберите ошибки и вернитесь к пропущенным.';
+        } else if (stats.percent >= 80) {
+          summary = 'Крепкая база. Осталось повторить правила, где ответы разошлись, и проговорить шпаргалки.';
+        } else if (stats.percent >= 60) {
+          summary = 'Основное получается. Начните с повторного прохода по ошибкам — там видно, какие условия правила перепутались.';
+        } else {
+          summary = 'Пока рано расслабляться. Пройдите билеты с ошибками и проговорите формулировки вслух.';
+        }
+
+        const wrongButton = stats.wrong
+          ? `<button class="btn ${stats.wrong ? 'btn--primary' : 'btn--ghost'}" type="button" data-result-action="mistakes">Повторить только ошибки (${stats.wrong})</button>`
+          : '';
+        const unansweredButton = stats.unanswered
+          ? `<button class="btn ${!stats.wrong ? 'btn--primary' : 'btn--ghost'}" type="button" data-result-action="unanswered">К пропущенным (${stats.unanswered})</button>`
+          : '';
+        const restartButton = `<button class="btn ${stats.wrong || stats.unanswered ? 'btn--ghost' : 'btn--primary'}" type="button" data-result-action="restart">${state.scope === 'mistakes' ? 'Все 25 заново' : 'Пройти заново'}</button>`;
+
+        els.result.innerHTML = `<div class="result__top"><div><p class="eyebrow">${state.scope === 'mistakes' ? 'Тренировка ошибок' : 'Итог прохода'}</p><h2 id="resultTitle" tabindex="-1">Результат</h2><p class="result__summary">${summary}</p><p class="result__formula">Отвечено: <strong>${stats.answered}</strong> из ${stats.total}<span class="result__sep">|</span>Правильно: <strong>${stats.correct}</strong> (${stats.percent}%)${stats.unanswered ? `<span class="result__sep">|</span>Без ответа: <strong>${stats.unanswered}</strong>` : ''}</p></div><div class="result__score" aria-label="Точность ${stats.percent} процентов"><span class="result__percent">${stats.percent}<small>%</small></span><span class="result__score-caption">точность<br>по отвеченным</span></div></div><div class="result__stats"><span class="stat stat--ok"><b>${stats.correct}</b> верно</span><span class="stat stat--bad"><b>${stats.wrong}</b> ${plural(stats.wrong, 'ошибка', 'ошибки', 'ошибок')}</span><span class="stat"><b>${stats.unanswered}</b> ${plural(stats.unanswered, 'без ответа', 'без ответа', 'без ответа')}</span></div><div class="result__actions">${wrongButton}${unansweredButton}${restartButton}</div><p class="result__hint">Шпаргалки открыты во всех отвеченных билетах. Для устного ответа проговаривайте формулировку, исключения и по два примера.</p>`;
+        els.result.hidden = false;
+      }
+
+      function completeIfNeeded() {
+        if (state.checkMode !== 'instant' || state.resultVisible) return;
+        const allAnswered = state.ids.every((id) => state.answers[id] && state.answers[id].checked);
+        if (!allAnswered) return;
+        state.resultVisible = true;
+        renderResult();
+        updateAllChrome();
+        announce('Все билеты пройдены. Результат внизу страницы.');
+        showToast('Все ответы получены — итог внизу страницы');
+      }
+
+      function selectOption(questionId, originalIndex) {
+        const q = BY_ID.get(questionId);
+        if (!q || !state.ids.includes(questionId)) return;
+        const entry = state.answers[questionId];
+        if (state.checkMode === 'instant' && entry && entry.checked) return;
+        if (state.checkMode === 'end' && state.resultVisible) return;
+
+        state.answers[questionId] = state.checkMode === 'instant'
+          ? { selected: originalIndex, checked: true }
+          : { selected: originalIndex };
+
+        updateCard(questionId);
+        updateNavStates();
+        updateProgress();
+        updateActionbar();
+        updateFinishPanel();
+
+        const correct = originalIndex === q.correctIndex;
+        if (state.checkMode === 'instant') {
+          announce(`${correct ? 'Верно.' : 'Неверно, правильный вариант выделен.'} Билет ${q.id}: ${q.title}`);
+          completeIfNeeded();
+        } else {
+          announce(`Ответ выбран. Билет ${q.id}: ${q.title}`);
+        }
+      }
+
+      function checkResults() {
+        if (state.checkMode !== 'end' || state.resultVisible) return;
+        if (countAnswered() === 0) {
+          showToast('Сначала выберите хотя бы один ответ');
+          return;
+        }
+        state.resultVisible = true;
+        refreshAllCards();
+        renderResult();
+        updateAllChrome();
+        window.requestAnimationFrame(() => {
+          scrollToResult();
+          announce(`Результат: отвечено ${countAnswered()} из ${state.ids.length}.`);
+        });
+      }
+
+      function startMistakes() {
+        const stats = getStats();
+        if (!stats.wrongIds.length) {
+          showToast('Ошибок нет — можно пройти билеты заново');
+          return;
+        }
+        startRun('mistakes', { ids: stats.wrongIds, scrollToQuiz: true });
+        showToast(`Повтор ошибок: ${stats.wrongIds.length} ${plural(stats.wrongIds.length, 'билет', 'билета', 'билетов')}`);
+        announce(`Начат повтор ошибок: ${stats.wrongIds.length} ${plural(stats.wrongIds.length, 'билет', 'билета', 'билетов')}.`);
+      }
+
+      function restartAll(options = {}) {
+        startRun('all', {});
+        if (!options.silent) {
+          showToast('Новый проход: 25 билетов');
+          announce('Тренажёр начат заново: 25 билетов.');
+        }
+        syncSettingsUI();
+        window.requestAnimationFrame(scrollToQuizStart);
+      }
+
+      async function askConfirm(title, text, okLabel) {
+        if (!els.confirmDialog || typeof els.confirmDialog.showModal !== 'function') {
+          return window.confirm(`${title}\n\n${text}`);
+        }
+        if (els.confirmDialog.open) return false;
+        els.confirmTitle.textContent = title;
+        els.confirmText.textContent = text;
+        els.confirmOk.textContent = okLabel;
+        els.confirmDialog.returnValue = 'cancel';
+        return new Promise((resolve) => {
+          const handleClose = () => {
+            els.confirmDialog.removeEventListener('close', handleClose);
+            resolve(els.confirmDialog.returnValue === 'confirm');
+          };
+          els.confirmDialog.addEventListener('close', handleClose);
+          els.confirmDialog.showModal();
+        });
+      }
+
+      async function handleRestart() {
+        const answered = countAnswered();
+        if (answered > 0 || state.resultVisible) {
+          const confirmed = await askConfirm(
+            'Начать заново?',
+            'Ответы и результат текущего прохода будут сброшены. Настройки сохранятся.',
+            'Начать заново'
+          );
+          if (!confirmed) return;
+        }
+        restartAll();
+      }
+
+      function handleOrderChange(mode) {
+        if (mode !== 'seq' && mode !== 'random') return;
+        if (mode === state.orderMode) return;
+
+        const activeCard = document.getElementById(`card-${state.activeId}`);
+        const wasVisible = Boolean(activeCard) && activeCard.getBoundingClientRect().bottom > 0 && activeCard.getBoundingClientRect().top < window.innerHeight;
+        state.orderMode = mode;
+        syncSettingsUI();
+        state.order = mode === 'random' ? shuffle(state.ids.slice()) : state.ids.slice().sort((a, b) => a - b);
+        renderQuiz();
+        updateAllChrome();
+        if (wasVisible) {
+          const nextActive = document.getElementById(`card-${state.activeId}`);
+          if (nextActive) nextActive.scrollIntoView({ behavior: 'auto', block: 'start' });
+        }
+        showToast(mode === 'random' ? 'Вопросы перемешаны' : 'Вопросы идут по порядку');
+        announce(mode === 'random' ? 'Вопросы перемешаны.' : 'Вопросы идут по порядку.');
+      }
+
+      async function handleCheckModeChange(mode) {
+        if (mode !== 'instant' && mode !== 'end') return;
+        if (mode === state.checkMode) return;
+
+        const hadAnswers = countAnswered() > 0 || state.resultVisible;
+        if (hadAnswers) {
+          const confirmed = await askConfirm(
+            'Сменить режим проверки?',
+            'Ответы и результат текущего прохода будут сброшены. Новый режим начнёт проход по всем 25 билетам заново.',
+            'Сменить режим'
+          );
+          if (!confirmed) {
+            syncSettingsUI();
+            return;
+          }
+        }
+
+        state.checkMode = mode;
+        syncSettingsUI();
+
+        if (hadAnswers) {
+          startRun('all', { scrollToQuiz: true });
+        } else {
+          updateAllChrome();
+        }
+        showToast(mode === 'instant' ? 'Режим: ответ сразу' : 'Режим: проверка в конце');
+        announce(mode === 'instant' ? 'Включён режим проверки сразу.' : 'Включён режим проверки в конце.');
+      }
+
+      async function returnToAll() {
+        if (countAnswered() > 0) {
+          const confirmed = await askConfirm(
+            'Вернуться ко всем 25 билетам?',
+            'Ответы текущей тренировки ошибок будут сброшены.',
+            'Все 25'
+          );
+          if (!confirmed) return;
+        }
+        startRun('all', {});
+        updateAllChrome();
+        window.requestAnimationFrame(scrollToQuizStart);
+        showToast('Все 25 билетов');
+        announce('Открыты все 25 билетов.');
+      }
+
+      function handleBarAction(action) {
+        if (action === 'check') checkResults();
+        else if (action === 'mistakes') startMistakes();
+        else if (action === 'restart') restartAll();
+        else if (action === 'result') scrollToResult();
+      }
+
+      function handleResultAction(action) {
+        if (action === 'mistakes') startMistakes();
+        else if (action === 'restart') restartAll();
+        else if (action === 'unanswered') scrollToFirstUnanswered();
+      }
+
+      function goToTicket(id) {
+        const card = document.getElementById(`card-${id}`);
+        if (!card) return;
+        state.activeId = id;
+        updateCurrentLabel();
+        updateNavStates();
+        const top = card.getBoundingClientRect().top + window.scrollY - (els.toolbar ? els.toolbar.offsetHeight : 0) - 14;
+        smartScrollTo(top);
+        window.setTimeout(() => card.focus({ preventScroll: true }), prefersReducedMotion.matches ? 0 : 260);
+      }
+
+      function detectActiveCard() {
+        if (!state.ids.length) return;
+        const cards = Array.from(els.quiz.querySelectorAll('.card'));
+        if (!cards.length) return;
+        const toolbarHeight = els.toolbar ? els.toolbar.offsetHeight : 0;
+        const threshold = toolbarHeight + 28;
+        let current = cards[0];
+        for (const card of cards) {
+          if (card.getBoundingClientRect().top <= threshold) current = card;
+          else break;
+        }
+        const id = Number(current.dataset.id);
+        if (id === state.activeId) return;
+        state.activeId = id;
+        updateCurrentLabel();
+        els.ticketNav.querySelectorAll('.ticket-btn').forEach((button) => {
+          const active = Number(button.dataset.id) === id;
+          button.classList.toggle('is-active', active);
+          if (active) button.setAttribute('aria-current', 'true');
+          else button.removeAttribute('aria-current');
+        });
+      }
+
+      let scrollTicking = false;
+      function handleScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(() => {
+          scrollTicking = false;
+          detectActiveCard();
+        });
+      }
+
+      function init() {
+        const initialTheme = getStoredTheme() || document.documentElement.dataset.theme || 'light';
+        applyTheme(initialTheme, false);
+        syncSettingsUI();
+        startRun('all', {});
+        measureToolbar();
+        applyTheme(initialTheme, false);
+      }
+
+      els.quiz.addEventListener('click', (event) => {
+        const button = event.target.closest('.option');
+        if (!button || button.disabled) return;
+        selectOption(Number(button.dataset.question), Number(button.dataset.original));
+      });
+
+      els.ticketNav.addEventListener('click', (event) => {
+        const button = event.target.closest('.ticket-btn');
+        if (!button) return;
+        goToTicket(Number(button.dataset.id));
+      });
+
+      document.querySelectorAll('[data-order]').forEach((button) => {
+        button.addEventListener('click', () => handleOrderChange(button.dataset.order));
+      });
+
+      document.querySelectorAll('[data-check]').forEach((button) => {
+        button.addEventListener('click', () => handleCheckModeChange(button.dataset.check));
+      });
+
+      els.restartBtn.addEventListener('click', handleRestart);
+      els.showAllBtn.addEventListener('click', returnToAll);
+      els.finishBtn.addEventListener('click', checkResults);
+      els.themeToggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next, true);
+        announce(next === 'dark' ? 'Включена тёмная тема.' : 'Включена светлая тема.');
+      });
+
+      els.barActions.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-bar-action]');
+        if (!button) return;
+        handleBarAction(button.dataset.barAction);
+      });
+
+      els.result.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-result-action]');
+        if (!button) return;
+        handleResultAction(button.dataset.resultAction);
+      });
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', measureToolbar, { passive: true });
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(measureToolbar).observe(els.toolbar);
+      }
+      if (typeof prefersReducedMotion.addEventListener === 'function') {
+        prefersReducedMotion.addEventListener('change', () => {});
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
